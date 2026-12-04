@@ -1,0 +1,9 @@
+# Bootstrap owns this Namespace; the ArgoCD monitoring application cannot create it.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: helmsman-monitoring
+  labels:
+    app.kubernetes.io/part-of: helmsman-monitoring
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.36

@@ -1,0 +1,11 @@
+{
+  "configDigest": "sha256:8282424300f8f417469c3ce91cba6d2cfff942541f4ae609192865524597cfd9",
+  "platform": "linux/amd64",
+  "publicationRunId": "45928327675",
+  "reference": "ghcr.io/amovingman/helmsman-users@sha256:78dde65fad67fe2ae026d4ffdac1633a752fcbe68703fdeea27aa2c6770615a7",
+  "schemaVersion": 1,
+  "service": "users",
+  "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+  "sourceGitSha": "119a21b77d038be35b5a7bd3d2fd3b77ba3417f1",
+  "verificationManifestSha256": "27ce963c7f8a0bf0e54dfc381cafb93c36f7b50372e03699b7669d895eef6e1d"
+}

@@ -1,0 +1,17 @@
+{
+  "version": "3.1.2",
+  "image": "registry:3.1.2@sha256:82f6ff4a7f982960c8aa51617fea3aabc485df6e55cce80d22deb1de36f1bc3c",
+  "manifestDigest": "sha256:82f6ff4a7f982960c8aa51617fea3aabc485df6e55cce80d22deb1de36f1bc3c",
+  "source": "https://github.com/docker-library/repo-info/blob/master/repos/registry/remote/3.1.2.md",
+  "releaseSource": "https://github.com/distribution/distribution/releases/tag/v3.1.2",
+  "retrievedAt": "2026-11-24",
+  "platforms": [
+    "linux/amd64",
+    "linux/arm/v6",
+    "linux/arm/v7",
+    "linux/arm64/v8",
+    "linux/ppc64le",
+    "linux/riscv64",
+    "linux/s390x"
+  ]
+}

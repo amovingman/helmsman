@@ -1,0 +1,44 @@
+# Bootstrap policy: apply outside the root Application. The local fixture helper
+# replaces sourceRepos with its exact temporary Git URL before applying.
+# https://argo-cd.readthedocs.io/en/stable/operator-manual/project-specification/
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: helmsman-root
+  namespace: argocd
+spec:
+  description: Trusted root may manage only service Applications in argocd.
+  sourceRepos:
+    - ssh://git@ssh.github.com:443/amovingman/Helmsman.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: argocd
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: argoproj.io
+      kind: Application
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: helmsman-services
+  namespace: argocd
+spec:
+  description: Six application releases; excludes bootstrap secrets and platform.
+  sourceRepos:
+    - ssh://git@ssh.github.com:443/amovingman/Helmsman.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: helmsman
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: ConfigMap
+    - group: networking.k8s.io
+      kind: Ingress
+    - group: autoscaling
+      kind: HorizontalPodAutoscaler

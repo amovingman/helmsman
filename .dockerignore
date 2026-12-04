@@ -1,0 +1,11 @@
+# Build from the repository root with only production Go source available.
+# https://docs.docker.com/build/concepts/context/#dockerignore-files
+**
+!go.mod
+!internal/**/*.go
+!services/**/*.go
+**/*_test.go
+**/.env
+**/.env.*
+**/*.pem
+**/*.key

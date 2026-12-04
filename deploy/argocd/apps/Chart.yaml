@@ -1,0 +1,6 @@
+apiVersion: v2
+name: helmsman-applications
+description: Root GitOps chart for the six Helmsman service Applications.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

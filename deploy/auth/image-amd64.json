@@ -1,0 +1,7 @@
+{
+  "image": {
+    "digest": "sha256:543ffa2fab012fa49b104e608cafe1379f8472c1286ee8953cdbfdbe72bffc56",
+    "repository": "ghcr.io/amovingman/helmsman-auth",
+    "tag": ""
+  }
+}

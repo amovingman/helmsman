@@ -1,0 +1,83 @@
+{{- /* Keep service membership fixed: six applications, one shared chart. */ -}}
+{{- $root := . -}}
+{{- range $service := list "gateway" "auth" "users" "orders" "inventory" "notifications" }}
+{{- $scaling := and $root.Values.autoscalingEnabled (has $service (list "gateway" "orders")) }}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: helmsman-{{ $service }}
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: helmsman
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: helmsman-services
+  source:
+    repoURL: {{ $root.Values.repoURL | quote }}
+    targetRevision: {{ $root.Values.targetRevision | quote }}
+    path: charts/helmsman-service
+    helm:
+      releaseName: {{ $service }}
+      valueFiles:
+        - ../../deploy/{{ $service }}/values.yaml
+        {{- if eq $root.Values.imageMode "published" }}
+        {{- /* Last value file wins; parameters outrank files. Do not override its digest with a local tag.
+        https://argo-cd.readthedocs.io/en/release-3.6/user-guide/helm/#helm-value-precedence */}}
+        - ../../deploy/{{ $service }}/image-{{ $root.Values.imageArchitecture }}.json
+        {{- end }}
+        {{- if $scaling }}
+        - ../../deploy/{{ $service }}/autoscaling.yaml
+        {{- end }}
+      {{- if or (eq $root.Values.imageMode "local") (eq $service "gateway") $root.Values.imagePullSecret }}
+      parameters:
+        {{- if eq $root.Values.imageMode "local" }}
+        - name: image.tag
+          value: {{ printf "gitops-%s-%s" $root.Values.imageArchitecture (trunc 12 $root.Values.sourceFingerprint) | quote }}
+          forceString: true
+        {{- end }}
+        {{- if and (eq $root.Values.imageMode "published") $root.Values.imagePullSecret }}
+        - name: imagePullSecrets[0].name
+          value: {{ $root.Values.imagePullSecret | quote }}
+          forceString: true
+        {{- end }}
+        {{- if eq $service "gateway" }}
+        - name: config.READ_HEADER_TIMEOUT
+          value: {{ $root.Values.gatewayReadHeaderTimeout | quote }}
+          forceString: true
+        {{- end }}
+      {{- end }}
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: helmsman
+  {{- if $scaling }}
+  # HPA owns this field. Respect the exclusion during apply as well as diff.
+  # https://argo-cd.readthedocs.io/en/release-3.6/user-guide/sync-options/#respect-ignore-differences-configs
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      name: {{ $service }}
+      namespace: helmsman
+      jsonPointers:
+        - /spec/replicas
+  {{- end }}
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+      allowEmpty: false
+    syncOptions:
+      - PruneLast=true
+      - FailOnSharedResource=true
+      {{- if $scaling }}
+      - RespectIgnoreDifferences=true
+      {{- end }}
+    retry:
+      limit: 3
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 1m
+{{- end }}

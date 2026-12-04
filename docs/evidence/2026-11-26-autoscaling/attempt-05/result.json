@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "startedAt": "2026-11-26T23:22:04.698930+00:00",
+  "scope": "Native business-read CPU autoscaling, Git reconciliation while scaled and recovery; no capacity/availability SLO",
+  "checkoutGitSha": "f4cb82aec444c987c7ad788e98f58a6279168fed",
+  "images": {
+    "auth": {
+      "service": "auth",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-auth@sha256:e14fdbed3656c1eb3e78c80fcce4b179264dac758dcb593a60699dd19511e950",
+      "configDigest": "sha256:44af840722b2137c1658fb08464ac43baf10118fa854cdd2e757938f19966a32",
+      "sourceGitSha": "80ad154a0e7f61ee67c01406b857a5bebe24aadb",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "bd72b57cc62436c9f55a1c6472b8e76d1118bed83f6fab4d27ebba011f65564f",
+      "digest": "sha256:e14fdbed3656c1eb3e78c80fcce4b179264dac758dcb593a60699dd19511e950"
+    },
+    "users": {
+      "service": "users",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-users@sha256:57a7070bb96a455aab4d99d6198d74fb1e4a6d7f36e329822c4ff6b2e812e650",
+      "configDigest": "sha256:75187ed378037869b4be8712e70fac9df03dc9602bb415e4487506a69340498b",
+      "sourceGitSha": "80ad154a0e7f61ee67c01406b857a5bebe24aadb",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "bd72b57cc62436c9f55a1c6472b8e76d1118bed83f6fab4d27ebba011f65564f",
+      "digest": "sha256:57a7070bb96a455aab4d99d6198d74fb1e4a6d7f36e329822c4ff6b2e812e650"
+    },
+    "inventory": {
+      "service": "inventory",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-inventory@sha256:42d2b7f66d7c535828bc2756a13bb603cff1ec48f1bca0f002eec4b157a7da99",
+      "configDigest": "sha256:7f54f4e7b35498bca0ba2a70ad18820f5a5b54014eba9a1fe700b9112edc2110",
+      "sourceGitSha": "80ad154a0e7f61ee67c01406b857a5bebe24aadb",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "bd72b57cc62436c9f55a1c6472b8e76d1118bed83f6fab4d27ebba011f65564f",
+      "digest": "sha256:42d2b7f66d7c535828bc2756a13bb603cff1ec48f1bca0f002eec4b157a7da99"
+    },
+    "notifications": {
+      "service": "notifications",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-notifications@sha256:7fec9c49744d8cb464e096053e75795566380d428222d52c7e22571ae8ab864d",
+      "configDigest": "sha256:84da3ee03469bb178ca486fb83feda539b0ca0c210e08c5e6f7699366ed9546a",
+      "sourceGitSha": "80ad154a0e7f61ee67c01406b857a5bebe24aadb",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "bd72b57cc62436c9f55a1c6472b8e76d1118bed83f6fab4d27ebba011f65564f",
+      "digest": "sha256:7fec9c49744d8cb464e096053e75795566380d428222d52c7e22571ae8ab864d"
+    },
+    "orders": {
+      "service": "orders",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-orders@sha256:647264fa7231b3012d78ad09def8de870902c972d97b9f9dd1a73ff78f9198d4",
+      "configDigest": "sha256:4a8c1749edb21de216474f92d010671d9fac6264d21dd266683b3dee1b68ca8d",
+      "sourceGitSha": "80ad154a0e7f61ee67c01406b857a5bebe24aadb",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "bd72b57cc62436c9f55a1c6472b8e76d1118bed83f6fab4d27ebba011f65564f",
+      "digest": "sha256:647264fa7231b3012d78ad09def8de870902c972d97b9f9dd1a73ff78f9198d4"
+    },
+    "gateway": {
+      "service": "gateway",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-gateway@sha256:9ea3710da30719ec75b49af828bd10932a8fd071864b8d52589ed067bfa5e4a7",
+      "configDigest": "sha256:772cae1dc544300c8a54a0f086ee3bb54e3208cb342d30800ca9287cdd76eb19",
+      "sourceGitSha": "80ad154a0e7f61ee67c01406b857a5bebe24aadb",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "bd72b57cc62436c9f55a1c6472b8e76d1118bed83f6fab4d27ebba011f65564f",
+      "digest": "sha256:9ea3710da30719ec75b49af828bd10932a8fd071864b8d52589ed067bfa5e4a7"
+    }
+  },
+  "generator": {
+    "placement": "same native host as kind",
+    "architecture": "x86_64",
+    "logicalCPUs": 2,
+    "memoryBytes": 8317911040
+  },
+  "workload": {
+    "endpoint": "/api/orders/order-demo",
+    "warmupSeconds": 30,
+    "rampSeconds": 60,
+    "holdSeconds": 180,
+    "recoverySeconds": 180,
+    "peakScheduledReadsPerSecond": 300,
+    "scriptSha256": "a0c5b1db7f23e37067a8eca8aaf5008418df8972ac6fbcd8d9cb6cb53210afaa"
+  },
+  "profileGitSha": "b681ea184b4e71fa4406f70526f2503620e99a3c",
+  "nodes": [
+    {
+      "name": "helmsman-control-plane",
+      "capacity": {
+        "cpu": "2",
+        "ephemeral-storage": "75085112Ki",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "8122960Ki",
+        "pods": "110"
+      },
+      "nodeInfo": {
+        "architecture": "amd64",
+        "kubeletVersion": "v1.36.4",
+        "containerRuntimeVersion": "containerd://2.3.4"
+      }
+    }
+  ],
+  "reconciliationGitSha": "4d5259afa0b0e33cc65d1a90da3941c482cf6b36",
+  "businessSummary": {
+    "businessRequests": 64350,
+    "successfulRequests": 64350,
+    "completedIterations": 64350,
+    "nominalBusinessRequests": 64350,
+    "boundaryExtraIteration": 0,
+    "businessFailures": 0,
+    "httpFailureRate": 0,
+    "failedChecks": 0,
+    "requestTimeouts": 0,
+    "droppedIterations": 0,
+    "p99Milliseconds": 29.5360864100001,
+    "k6TestRunDurationMs": 271058.99455,
+    "plannedBusinessSamples": 64350.0
+  },
+  "recoveryStartedAt": "2026-11-26T23:32:20.132834+00:00",
+  "observedRecoverySeconds": 184.407,
+  "scaling": {
+    "gateway": {
+      "minReplicas": 2,
+      "peakReadyReplicas": 5,
+      "peakDesiredReplicas": 4,
+      "scaledAt": "2026-11-26T23:29:19.340086+00:00",
+      "gitReconciledWhileScaledAt": "2026-11-26T23:30:16.569717+00:00",
+      "recovered": true
+    },
+    "orders": {
+      "minReplicas": 1,
+      "peakReadyReplicas": 4,
+      "peakDesiredReplicas": 4,
+      "scaledAt": "2026-11-26T23:29:19.340086+00:00",
+      "gitReconciledWhileScaledAt": "2026-11-26T23:30:16.569717+00:00",
+      "recovered": true
+    }
+  },
+  "completedSamples": 90,
+  "completedAt": "2026-11-26T23:35:28.068926+00:00"
+}

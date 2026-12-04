@@ -1,0 +1,7 @@
+{
+  "image": {
+    "digest": "sha256:e7cfe902acb0744163ceace1cc85727cf855b9daf4ea6ef9b354002ce84091d3",
+    "repository": "ghcr.io/amovingman/helmsman-gateway",
+    "tag": ""
+  }
+}

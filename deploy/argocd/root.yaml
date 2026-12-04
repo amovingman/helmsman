@@ -1,0 +1,34 @@
+# Bootstrap once; routine desired application changes then come from Git.
+# Root intentionally has no cascading deletion finalizer. Removing this bootstrap
+# object alone must not delete the six service Applications and their workloads.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: helmsman-root
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: helmsman
+spec:
+  project: helmsman-root
+  source:
+    repoURL: ssh://git@ssh.github.com:443/amovingman/Helmsman.git
+    targetRevision: main
+    path: deploy/argocd/apps
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+      allowEmpty: false
+    syncOptions:
+      - PruneLast=true
+      - FailOnSharedResource=true
+    retry:
+      limit: 3
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 1m

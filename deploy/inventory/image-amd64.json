@@ -1,0 +1,7 @@
+{
+  "image": {
+    "digest": "sha256:4cce46286cb3cdb68df57f4576194d910bdb872b4b831503dd4a651cfaba3ce2",
+    "repository": "ghcr.io/amovingman/helmsman-inventory",
+    "tag": ""
+  }
+}

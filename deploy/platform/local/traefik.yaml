@@ -1,0 +1,200 @@
+# Local-only Ingress controller, scoped to the helmsman application namespace.
+# Sources (v3.8.0):
+# https://github.com/traefik/traefik/blob/v3.8.0/docs/content/reference/install-configuration/providers/kubernetes/kubernetes-ingress.md
+# https://github.com/traefik/traefik/blob/v3.8.0/pkg/provider/kubernetes/ingress/client.go
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: helmsman-platform
+  labels:
+    app.kubernetes.io/part-of: helmsman-platform
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: traefik
+  namespace: helmsman-platform
+  labels:
+    app.kubernetes.io/part-of: helmsman-platform
+---
+# Traefik starts both informers when ingressClassName discovery is enabled.
+# Cluster permissions do not include Secrets, Services, or application writes.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: helmsman-traefik-discovery
+  labels:
+    app.kubernetes.io/part-of: helmsman-platform
+rules:
+  - apiGroups: [""]
+    resources: [nodes]
+    verbs: [get, list, watch]
+  - apiGroups: [networking.k8s.io]
+    resources: [ingressclasses]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: helmsman-traefik-discovery
+  labels:
+    app.kubernetes.io/part-of: helmsman-platform
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: helmsman-traefik-discovery
+subjects:
+  - kind: ServiceAccount
+    name: traefik
+    namespace: helmsman-platform
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: helmsman-traefik-ingress
+  namespace: helmsman
+  labels:
+    app.kubernetes.io/part-of: helmsman-platform
+rules:
+  - apiGroups: [""]
+    resources: [services, secrets]
+    verbs: [get, list, watch]
+  - apiGroups: [discovery.k8s.io]
+    resources: [endpointslices]
+    verbs: [get, list, watch]
+  - apiGroups: [networking.k8s.io]
+    resources: [ingresses]
+    verbs: [get, list, watch]
+  - apiGroups: [networking.k8s.io]
+    resources: [ingresses/status]
+    verbs: [update]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: helmsman-traefik-ingress
+  namespace: helmsman
+  labels:
+    app.kubernetes.io/part-of: helmsman-platform
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: helmsman-traefik-ingress
+subjects:
+  - kind: ServiceAccount
+    name: traefik
+    namespace: helmsman-platform
+---
+apiVersion: networking.k8s.io/v1
+kind: IngressClass
+metadata:
+  name: traefik
+  labels:
+    app.kubernetes.io/part-of: helmsman-platform
+spec:
+  controller: traefik.io/ingress-controller
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: traefik
+  namespace: helmsman-platform
+  labels:
+    app.kubernetes.io/name: traefik
+    app.kubernetes.io/part-of: helmsman-platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: traefik
+      app.kubernetes.io/part-of: helmsman-platform
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: traefik
+        app.kubernetes.io/part-of: helmsman-platform
+    spec:
+      serviceAccountName: traefik
+      terminationGracePeriodSeconds: 20
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: traefik
+          image: traefik:v3.8.0@sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17
+          imagePullPolicy: IfNotPresent
+          args:
+            - --global.checknewversion=false
+            - --global.sendanonymoususage=false
+            - --log.level=INFO
+            - --entrypoints.web.address=:8000
+            - --entrypoints.health.address=:8082
+            - --ping=true
+            - --ping.entrypoint=health
+            - --providers.kubernetesingress=true
+            - --providers.kubernetesingress.namespaces=helmsman
+            - --providers.kubernetesingress.ingressclass=traefik
+            # Local endpoint status also enables ArgoCD's Ingress health check.
+            - --providers.kubernetesingress.ingressendpoint.ip=127.0.0.1
+            - --providers.kubernetesingress.strictprefixmatching=true
+          ports:
+            - name: web
+              containerPort: 8000
+              protocol: TCP
+            - name: health
+              containerPort: 8082
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /ping
+              port: health
+            periodSeconds: 2
+            timeoutSeconds: 1
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /ping
+              port: health
+            periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: traefik
+  namespace: helmsman-platform
+  labels:
+    app.kubernetes.io/name: traefik
+    app.kubernetes.io/part-of: helmsman-platform
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: traefik
+    app.kubernetes.io/part-of: helmsman-platform
+  ports:
+    - name: web
+      port: 80
+      targetPort: web
+      nodePort: 30080
+      protocol: TCP

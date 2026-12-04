@@ -1,0 +1,11 @@
+{
+  "configDigest": "sha256:65f2660667f7b0cbee7c9f50427f410ac5250714bb5a82ce9710a22fbc8e1ff9",
+  "platform": "linux/amd64",
+  "publicationRunId": "45928327675",
+  "reference": "ghcr.io/amovingman/helmsman-gateway@sha256:e7cfe902acb0744163ceace1cc85727cf855b9daf4ea6ef9b354002ce84091d3",
+  "schemaVersion": 1,
+  "service": "gateway",
+  "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+  "sourceGitSha": "119a21b77d038be35b5a7bd3d2fd3b77ba3417f1",
+  "verificationManifestSha256": "27ce963c7f8a0bf0e54dfc381cafb93c36f7b50372e03699b7669d895eef6e1d"
+}

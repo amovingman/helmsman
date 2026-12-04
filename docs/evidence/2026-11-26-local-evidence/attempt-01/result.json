@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "status": "failed",
+  "startedAt": "2026-11-27T01:12:43.450506+00:00",
+  "checkoutGitSha": "809b51b9a276948c03527e77365a2242945caad5",
+  "generator": {
+    "placement": "same native host as kind",
+    "logicalCPUs": 2,
+    "memoryBytes": 8317911040,
+    "architecture": "x86_64"
+  },
+  "profileGitSha": "a3ae25aa6953ee0ac7d85cdf6c28ec18461ea346",
+  "nodes": [
+    {
+      "name": "helmsman-control-plane",
+      "capacity": {
+        "cpu": "2",
+        "ephemeral-storage": "75085112Ki",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "8122960Ki",
+        "pods": "110"
+      },
+      "nodeInfo": {
+        "architecture": "amd64",
+        "kubeletVersion": "v1.36.4",
+        "containerRuntimeVersion": "containerd://2.3.4"
+      }
+    }
+  ],
+  "scope": "Five identical GitOps image A-to-B trials plus complete local capacity attempt; numerical misses remain misses",
+  "observerSampling": "5 seconds plus Kubernetes query latency; readiness durations are observed upper bounds",
+  "testScriptSha256": {
+    "tests/k6/common.js": "6d67653cf99934aec9bf883e8640160fc63d50e2308ecac7a8a75abe8640dbc5",
+    "tests/k6/gitops-rollout.js": "6e0e54363873381abe31a83abf3c01bf72f23393a10d70741931426e2cc5a654",
+    "tests/k6/capacity.js": "39f34544cb96fb7f764591deb9b4a95577fcb251a4ca88d5145bc12bae89db1f",
+    "scripts/performance-summary.py": "c5e42490f9f018067e582b6d98d2a3b27d58f57eca9fcafefb96e4476932a164"
+  },
+  "matchedInputs": {
+    "baselineReferenceGitSha": "56ee4ae2c1263de3224225c053038b8138a4cc9d",
+    "releaseReferenceGitSha": "809b51b9a276948c03527e77365a2242945caad5",
+    "changedPaths": [
+      "deploy/gateway/image-amd64.json",
+      "deploy/gateway/release-amd64.json"
+    ],
+    "baselineFileSha256": {
+      "deploy/gateway/image-amd64.json": "257a37517c6bc176fefa89cc98b41994298aabd367baba9595204de9644910df",
+      "deploy/gateway/release-amd64.json": "f60697a6497fc0ff678cf9437a1266882a688bbb63ddc6bf2102cafa568a83a8"
+    },
+    "releaseFileSha256": {
+      "deploy/gateway/image-amd64.json": "a0f551e2d4338279233cb750b75ac4dfcdca9f2437a8eca808673f719d7f2bd8",
+      "deploy/gateway/release-amd64.json": "c50ac07b6b9f69a37a2cbea3b8fb9b2c734f25d0fb9683222a82a2af3baa2fdb"
+    },
+    "cache": "B is loaded at initial bootstrap; A is loaded before each measured trial"
+  },
+  "rollouts": {
+    "trialCount": 5,
+    "everyDurationSeconds": [
+      28.347101,
+      44.00509,
+      44.430448,
+      34.334231,
+      17.480525
+    ],
+    "medianSeconds": 34.334231,
+    "maxSeconds": 44.430448,
+    "allUnder90Seconds": true,
+    "allAvailabilityGoalsMet": true,
+    "clock": "same runner UTC and monotonic; Git committer timestamps have one-second resolution; first complete readiness observation is an upper bound"
+  },
+  "error": "Completed iterations plus drops do not match the scheduled arrival integral",
+  "errorFrames": [
+    {
+      "file": "run-performance.py",
+      "line": 246,
+      "function": "main"
+    },
+    {
+      "file": "run-performance.py",
+      "line": 212,
+      "function": "capacity"
+    },
+    {
+      "file": "performance-summary.py",
+      "line": 105,
+      "function": "analyze_summary"
+    },
+    {
+      "file": "performance-summary.py",
+      "line": 93,
+      "function": "window"
+    },
+    {
+      "file": "performance-summary.py",
+      "line": 18,
+      "function": "require"
+    }
+  ],
+  "completedAt": "2026-11-27T01:44:42.181829+00:00"
+}

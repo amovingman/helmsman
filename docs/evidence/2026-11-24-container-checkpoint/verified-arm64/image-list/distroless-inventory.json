@@ -1,0 +1,77 @@
+[
+  {
+    "Containers": 0,
+    "Created": 1795557089,
+    "Descriptor": {
+      "digest": "sha256:436f212cf6e68f96ac8a2bf94173bf9ab6266eebe1324614cb335859f8562886",
+      "mediaType": "application/vnd.oci.image.index.v1+json",
+      "size": 856
+    },
+    "Id": "sha256:436f212cf6e68f96ac8a2bf94173bf9ab6266eebe1324614cb335859f8562886",
+    "Labels": {},
+    "Manifests": [
+      {
+        "Available": true,
+        "Descriptor": {
+          "digest": "sha256:837ea64e84bb487231704c98ea89666d9d7dc6bd3c59601aa79ca227f8c7d8a7",
+          "mediaType": "application/vnd.oci.image.manifest.v1+json",
+          "platform": {
+            "architecture": "arm64",
+            "os": "linux"
+          },
+          "size": 2939
+        },
+        "ID": "sha256:837ea64e84bb487231704c98ea89666d9d7dc6bd3c59601aa79ca227f8c7d8a7",
+        "ImageData": {
+          "Containers": null,
+          "Platform": {
+            "architecture": "arm64",
+            "os": "linux"
+          },
+          "Size": {
+            "Unpacked": 12349440
+          }
+        },
+        "Kind": "image",
+        "Size": {
+          "Content": 3621540,
+          "Total": 15970980
+        }
+      },
+      {
+        "AttestationData": {
+          "For": "sha256:837ea64e84bb487231704c98ea89666d9d7dc6bd3c59601aa79ca227f8c7d8a7"
+        },
+        "Available": true,
+        "Descriptor": {
+          "annotations": {
+            "vnd.docker.reference.digest": "sha256:837ea64e84bb487231704c98ea89666d9d7dc6bd3c59601aa79ca227f8c7d8a7",
+            "vnd.docker.reference.type": "attestation-manifest"
+          },
+          "digest": "sha256:3a8f6e9109a1ba3c57ee9b313e4aff753975189eda6eb5d148210c96a493fa9f",
+          "mediaType": "application/vnd.oci.image.manifest.v1+json",
+          "platform": {
+            "architecture": "unknown",
+            "os": "unknown"
+          },
+          "size": 564
+        },
+        "ID": "sha256:3a8f6e9109a1ba3c57ee9b313e4aff753975189eda6eb5d148210c96a493fa9f",
+        "Kind": "attestation",
+        "Size": {
+          "Content": 2657,
+          "Total": 2657
+        }
+      }
+    ],
+    "ParentId": "",
+    "RepoDigests": [
+      "helmsman/inventory@sha256:436f212cf6e68f96ac8a2bf94173bf9ab6266eebe1324614cb335859f8562886"
+    ],
+    "RepoTags": [
+      "helmsman/inventory:distroless-20261124220139-75287d2e"
+    ],
+    "SharedSize": -1,
+    "Size": 15973637
+  }
+]

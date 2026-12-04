@@ -1,0 +1,38 @@
+# Existing reference material is not Helmsman source.
+/agent-skills-main/
+/playwright-cli-main/
+/stripe/
+/supabase/
+
+# Local tools, caches, binaries, and transient test output.
+/.tools/
+/.cache/
+/bin/
+/tmp/
+/coverage.out
+.DS_Store
+*.test
+__pycache__/
+*.py[cod]
+
+# Credentials and environment-specific secret files.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/.aws/
+/.kube/
+
+# Terraform state and generated plans can contain secrets.
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.example.tfvars
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json

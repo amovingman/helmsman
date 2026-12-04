@@ -1,0 +1,349 @@
+name: Images
+
+"on":
+  push:
+    branches: [main]
+    paths: &image_paths
+      - services/**
+      - internal/**
+      - go.mod
+      - go.sum
+      - .dockerignore
+      - containers/base-images.json
+      - containers/registry-image.json
+      - .github/workflows/images.yml
+      - Makefile
+      - scripts/local-cluster.py
+      - scripts/publish-images.py
+      - scripts/verify-release-images.py
+      - scripts/update-image-references.py
+      - scripts/check-reference-deployment.py
+      - scripts/test-reference-updates.py
+      - scripts/registry-fixture.py
+      - scripts/test-containers.py
+      - scripts/smoke-*.py
+      - scripts/go.sh
+      - tests/publication_*_test.py
+      - tests/reference_*_test.py
+      - tests/container_*_test.py
+      - tests/integration/**
+  pull_request:
+    paths: *image_paths
+  workflow_dispatch:
+
+# PR jobs have no registry write scope. Do not use pull_request_target.
+permissions:
+  contents: read
+
+# Never interrupt an in-flight promotion; every source SHA gets distinct tags.
+concurrency:
+  group: images-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-test:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DOCKER_HOST: unix:///var/run/docker.sock
+    permissions:
+      contents: read
+    outputs:
+      candidate-artifact-id: ${{ steps.candidate.outputs.artifact-id }}
+    steps:
+      - name: Check out source without persisting credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Set up pinned Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Install checksum-pinned tools for reference chart tests
+        run: python3 scripts/install-platform-tools.py
+      - name: Run native quality and publication guard checks
+        run: make check
+      # The shared module and helpers can affect every service. Conservatively
+      # build/test all six on relevant changes; docs/deploy-only pushes skip this.
+      - name: Build and test all six native AMD64 distroless candidates
+        run: python3 scripts/publish-images.py build --output .cache/publication-build --platform linux/amd64
+      # Default success gating is intentional: a failed test cannot promote an
+      # archive. The publisher verifies its own archive/proof hashes as well.
+      # https://docs.github.com/en/actions/tutorials/store-and-share-data
+      - name: Preserve exact tested images for promotion
+        id: candidate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tested-images-linux-amd64
+          path: .cache/publication-build
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve safe build evidence, including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-build-evidence-linux-amd64
+          path: |
+            .cache/publication-build
+            !.cache/publication-build/images.tar
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+
+  publish:
+    needs: build-test
+    if: >-
+      github.repository == 'amovingman/Helmsman' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DOCKER_HOST: unix:///var/run/docker.sock
+    # Only this trusted job receives registry write scope. No repository writes.
+    # https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      release-artifact-id: ${{ steps.release.outputs.artifact-id }}
+    steps:
+      - name: Check out the exact source revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download this run's exact successful candidate artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build-test.outputs.candidate-artifact-id }}
+          path: .cache/publication-build
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Publish the tested archive without rebuilding
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USERNAME: ${{ github.actor }}
+        run: >-
+          python3 scripts/publish-images.py publish
+          --input .cache/publication-build
+          --output .cache/publication-publish
+          --repository-prefix ghcr.io/amovingman/helmsman
+      - name: Preserve published digest manifest for fresh pull verification
+        id: release
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: published-images-linux-amd64
+          path: .cache/publication-publish
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve safe publication evidence, including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-publish-evidence-linux-amd64
+          path: .cache/publication-publish
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+
+  pull-test:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DOCKER_HOST: unix:///var/run/docker.sock
+    outputs:
+      verification-artifact-id: ${{ steps.verification.outputs.artifact-id }}
+    # A separate hosted runner has no candidate image cache. It can only read
+    # the registry; every service is pulled by the immutable recorded digest.
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Check out the exact verification source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download this run's published digest manifest
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.publish.outputs.release-artifact-id }}
+          path: .cache/publication-publish
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Pull all six digests and test lifecycle and both business scenarios
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USERNAME: ${{ github.actor }}
+        run: >-
+          python3 scripts/publish-images.py pull-test
+          --manifest .cache/publication-publish/release.json
+          --output .cache/publication-pull
+      - name: Preserve safe pull and runtime evidence
+        id: verification
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-pull-evidence-linux-amd64
+          path: .cache/publication-pull
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+
+  update-deploy:
+    needs: [publish, pull-test]
+    if: >-
+      github.repository == 'amovingman/Helmsman' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      DOCKER_HOST: unix:///var/run/docker.sock
+    # Only this job can change Git, after fresh pull/runtime checks pass.
+    # GITHUB_TOKEN pushes do not create new push workflow runs:
+    # https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow
+    permissions:
+      contents: write
+      packages: read
+    outputs:
+      deployment-sha: ${{ steps.revision.outputs.deployment-sha }}
+      update-artifact-id: ${{ steps.update.outputs.artifact-id }}
+    steps:
+      - name: Check out the tested updater without persisting credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download this run's exact published release
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.publish.outputs.release-artifact-id }}
+          path: .cache/publication-publish
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Download this run's exact fresh-pull verification
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.pull-test.outputs.verification-artifact-id }}
+          path: .cache/publication-pull
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Fast-forward all six verified deployment references
+        env:
+          GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_WRITE_USERNAME: ${{ github.actor }}
+        run: >-
+          python3 scripts/update-image-references.py
+          --release .cache/publication-publish/release.json
+          --verification .cache/publication-pull/verification/result.json
+          --output .cache/reference-update
+          --remote https://github.com/amovingman/Helmsman.git
+          --mode github --branch main
+      - name: Export the exact updated Git revision
+        id: revision
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import re
+          result = json.loads(Path('.cache/reference-update/result.json').read_text())
+          revision = result['finalGitSha']
+          if not re.fullmatch(r'[0-9a-f]{40}', revision):
+              raise SystemExit('Updater did not return an exact Git revision')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write(f'deployment-sha={revision}\n')
+          PY
+      - name: Preserve safe deployment-reference update evidence
+        id: update
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deployment-reference-update-linux-amd64
+          # Managed Git clones and transient auth stay outside this directory.
+          path: .cache/reference-update
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+
+  verify-deploy:
+    needs: [publish, pull-test, update-deploy]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DOCKER_HOST: unix:///var/run/docker.sock
+      DOCKER_CONFIG: ${{ github.workspace }}/.tools/docker-config
+      KUBECONFIG: ${{ github.workspace }}/.cache/helmsman-kubeconfig
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Check out the exact updated deployment revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.update-deploy.outputs.deployment-sha }}
+          persist-credentials: false
+          fetch-depth: 0 # Preserve complete real history in the exact-SHA fixture.
+      - name: Set up pinned Go for the owned Git fixture
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Install checksum-pinned platform tools
+        run: |
+          python3 scripts/install-platform-tools.py
+          echo "$PWD/.tools/platform/bin" >> "$GITHUB_PATH"
+      - name: Download this run's exact published release
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.publish.outputs.release-artifact-id }}
+          path: .cache/publication-publish
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Download this run's exact fresh-pull verification
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.pull-test.outputs.verification-artifact-id }}
+          path: .cache/publication-pull
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Download this run's exact deployment-reference result
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.update-deploy.outputs.update-artifact-id }}
+          path: .cache/reference-update
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Verify ArgoCD sync, all six published digests, and business flow
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USERNAME: ${{ github.actor }}
+        run: >-
+          python3 scripts/check-reference-deployment.py
+          --release .cache/publication-publish/release.json
+          --verification .cache/publication-pull/verification/result.json
+          --update-result .cache/reference-update/result.json
+          --output .cache/reference-deployment
+      - name: Preserve safe published-deployment evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deployment-reference-verification-linux-amd64
+          path: .cache/reference-deployment
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Stop the owned temporary Git fixture before removing its cluster
+        if: always()
+        run: python3 scripts/gitops-fixture.py stop
+      - name: Delete the owned temporary cluster
+        if: always()
+        run: |
+          if test -f .cache/helmsman-local/owner.json; then
+            bash scripts/local-cluster.sh down
+          fi

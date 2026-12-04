@@ -1,0 +1,4597 @@
+{
+  "schemaVersion": 1,
+  "kind": "sampled-data-animation",
+  "notLiveRecording": true,
+  "interpolatedStates": false,
+  "sources": [
+    {
+      "path": "docs/evidence/2026-11-26-local-evidence/attempt-01/rollout-01/observations.jsonl",
+      "bytes": 227209,
+      "sha256": "8d5a71a065168ff1546fe80bd23c259f08fd84a0bbc95e668a17fdd2e60fe406"
+    },
+    {
+      "path": "docs/evidence/2026-11-26-local-evidence/attempt-01/rollout-01/result.json",
+      "bytes": 15128,
+      "sha256": "7976e4649a8f3ff959c9ca70af74ba5dca74ef6a19a1a7e01cf566e4df90a158"
+    },
+    {
+      "path": "docs/evidence/2026-11-26-local-evidence/attempt-01/result.json",
+      "bytes": 3454,
+      "sha256": "c113bc8255ce00d393d9dd12ac47bae5e10dc36939b8ad2bf03bf3a46690a7b1"
+    }
+  ],
+  "generator": {
+    "path": "scripts/render-rollout-replay.py",
+    "sha256": "4bc07c15543c650a9ab9d930ac9b6c4be5c23532f0448e4e427fc05b7076d493",
+    "python": "3.12.14",
+    "pillow": "13.0.0",
+    "font": [
+      "Aileron",
+      "Regular"
+    ]
+  },
+  "timeAcceleration": 12,
+  "gifTimingPrecisionMilliseconds": 10,
+  "finalPresentationHoldMilliseconds": 1000,
+  "recordedObservationRange": [
+    "2026-11-27T01:20:07.991089+00:00",
+    "2026-11-27T01:23:07.594850+00:00"
+  ],
+  "frameCount": 35,
+  "playbackDurationMilliseconds": 15970,
+  "deploymentCommitAt": "2026-11-27T01:20:40Z",
+  "readyObservedAt": "2026-11-27T01:21:08.347101+00:00",
+  "deploymentCommitToObservedReadySeconds": 28.347101,
+  "readinessQualifier": "First complete verification is an observed upper bound; snapshots are sampled and not simultaneous queries",
+  "gatewayImageA": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab",
+  "gatewayImageB": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60",
+  "baselineGitSha": "095a68d15b905fd215a5f2140e134445d4f0f066",
+  "deploymentGitSha": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb",
+  "sourceCheckoutGitSha": "809b51b9a276948c03527e77365a2242945caad5",
+  "wholeTrialTraffic": {
+    "evidenceComplete": true,
+    "businessRequests": 4501,
+    "successfulRequests": 4501,
+    "businessFailures": 0,
+    "httpFailureRate": 0,
+    "failedChecks": 0,
+    "requestTimeouts": 0,
+    "droppedIterations": 0,
+    "scheduledRequests": 4500,
+    "scheduledRate": 25,
+    "durationSeconds": 180,
+    "testRunDurationMs": 180018.943494,
+    "boundaryExtraIteration": 1,
+    "p99Milliseconds": 8.550833,
+    "availabilityGoalMet": true
+  },
+  "generatorEnvironment": {
+    "placement": "same native host as kind",
+    "logicalCPUs": 2,
+    "memoryBytes": 8317911040,
+    "architecture": "x86_64"
+  },
+  "parentAttempt": {
+    "status": "failed",
+    "error": "Completed iterations plus drops do not match the scheduled arrival integral",
+    "scope": "Later capacity accounting failed; this completed rollout is retained"
+  },
+  "frames": [
+    {
+      "index": 0,
+      "sourceLine": 1,
+      "sourceLineSha256": "2bd83b9d410b03dc401a303f330206fba2f9c327efffc58137963365e543c32d",
+      "at": "2026-11-27T01:20:07.991089+00:00",
+      "secondsFromDeploymentCommit": -32.008911,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.406688,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 3,
+          "resourceVersion": "2402",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+          }
+        ],
+        "status": {
+          "observedGeneration": 3,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-866c7cc897-gv2j2",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        },
+        {
+          "name": "gateway-866c7cc897-xcb2q",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "1755ab77d33df45ee75cf93f487bce39df3b06a452bca0fca69f436e0681f9c2"
+    },
+    {
+      "index": 1,
+      "sourceLine": 2,
+      "sourceLineSha256": "446062f274dc4181735bbe384bbbb5c425ee84b676a4f424c69ff961fd9562d7",
+      "at": "2026-11-27T01:20:13.397777+00:00",
+      "secondsFromDeploymentCommit": -26.602223,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.398351,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 3,
+          "resourceVersion": "2402",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+          }
+        ],
+        "status": {
+          "observedGeneration": 3,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-866c7cc897-gv2j2",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        },
+        {
+          "name": "gateway-866c7cc897-xcb2q",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "23ddfade0e0a3bc2011b788f3bb52307d651d1ebb173203b94d3ce103a5c848d"
+    },
+    {
+      "index": 2,
+      "sourceLine": 3,
+      "sourceLineSha256": "7c8c9dd5ca8aac500f01fd0bcf0903f26e4c225fc2452a5bb4b5c57f6fb882c0",
+      "at": "2026-11-27T01:20:18.796128+00:00",
+      "secondsFromDeploymentCommit": -21.203872,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.379424,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 3,
+          "resourceVersion": "2402",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+          }
+        ],
+        "status": {
+          "observedGeneration": 3,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-866c7cc897-gv2j2",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        },
+        {
+          "name": "gateway-866c7cc897-xcb2q",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "5640155e624ddf53f7abb31751ef9d9babae988eb59254d9fa5a01fd7a1ec7f7"
+    },
+    {
+      "index": 3,
+      "sourceLine": 4,
+      "sourceLineSha256": "cf54a25b1f95e1c2bf1c227c90b783811301020d39bcced8c0b3f52372c44da7",
+      "at": "2026-11-27T01:20:24.175552+00:00",
+      "secondsFromDeploymentCommit": -15.824448,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.414113,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 3,
+          "resourceVersion": "2402",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+          }
+        ],
+        "status": {
+          "observedGeneration": 3,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-866c7cc897-gv2j2",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        },
+        {
+          "name": "gateway-866c7cc897-xcb2q",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "bb291c2f81a3f532f943eea0e355aedb6aa62e2a97da1ba85fb9c447ec4bc61d"
+    },
+    {
+      "index": 4,
+      "sourceLine": 5,
+      "sourceLineSha256": "5a016e18139634ebcc61697b99f7d37c1cffb575adb43595fdcf89626b185c76",
+      "at": "2026-11-27T01:20:29.589665+00:00",
+      "secondsFromDeploymentCommit": -10.410335,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.448984,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 3,
+          "resourceVersion": "2402",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+          }
+        ],
+        "status": {
+          "observedGeneration": 3,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-866c7cc897-gv2j2",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        },
+        {
+          "name": "gateway-866c7cc897-xcb2q",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "b6fa207f00e632bc46bff0cdfc1f11e0428b14235177a56f4865301611809a54"
+    },
+    {
+      "index": 5,
+      "sourceLine": 6,
+      "sourceLineSha256": "d19064ebd631a7bb3adf8c09dee1ad443bf3f48f105618c9f0d09649bf27167c",
+      "at": "2026-11-27T01:20:35.038649+00:00",
+      "secondsFromDeploymentCommit": -4.961351,
+      "durationMilliseconds": 470,
+      "nextRecordedSampleGapSeconds": 5.619104,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 3,
+          "resourceVersion": "2402",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+          }
+        ],
+        "status": {
+          "observedGeneration": 3,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-866c7cc897-gv2j2",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        },
+        {
+          "name": "gateway-866c7cc897-xcb2q",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "40bd869a5853eb41d755f5e9c97fad918ca3c525cb8ee4ab2e6afe6c50dea708"
+    },
+    {
+      "index": 6,
+      "sourceLine": 7,
+      "sourceLineSha256": "f8c135c15c6888d2294ccec12c979fe77ba84fbeaa4c89586fc95a4d9ad09ff5",
+      "at": "2026-11-27T01:20:40.657753+00:00",
+      "secondsFromDeploymentCommit": 0.657753,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.385235,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 3,
+          "resourceVersion": "2402",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+          }
+        ],
+        "status": {
+          "observedGeneration": 3,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-866c7cc897-gv2j2",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        },
+        {
+          "name": "gateway-866c7cc897-xcb2q",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "e5c7105f1edf0a95b472209f565a021779d8a54079d3d533f5cab03e741bc0b6"
+    },
+    {
+      "index": 7,
+      "sourceLine": 8,
+      "sourceLineSha256": "3f3ed358ba7ede4884f0ab70166c1799c047ad65ea2bff6ed496d9c22535a642",
+      "at": "2026-11-27T01:20:46.042988+00:00",
+      "secondsFromDeploymentCommit": 6.042988,
+      "durationMilliseconds": 470,
+      "nextRecordedSampleGapSeconds": 5.635613,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 3,
+          "resourceVersion": "2402",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+          }
+        ],
+        "status": {
+          "observedGeneration": 3,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-866c7cc897-gv2j2",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        },
+        {
+          "name": "gateway-866c7cc897-xcb2q",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "c836ab79d493d65e1b205117c6032075ec0f44dc21546a53b754a4cff9fdf92f"
+    },
+    {
+      "index": 8,
+      "sourceLine": 9,
+      "sourceLineSha256": "9769f54701f9c843b39b424e5e8e0055d868eb2a33bcde16de185f6e9f61aa15",
+      "at": "2026-11-27T01:20:51.678601+00:00",
+      "secondsFromDeploymentCommit": 11.678601,
+      "durationMilliseconds": 470,
+      "nextRecordedSampleGapSeconds": 5.591395,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 3,
+          "resourceVersion": "2402",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+          }
+        ],
+        "status": {
+          "observedGeneration": 3,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "OutOfSync",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-866c7cc897-gv2j2",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        },
+        {
+          "name": "gateway-866c7cc897-xcb2q",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "108f28b7428e5253dcd13fbcfaea32944ee89f388daa481be4238cc3f225c1cc"
+    },
+    {
+      "index": 9,
+      "sourceLine": 10,
+      "sourceLineSha256": "5eaf6eec2f84be5f2583016b08236e1866982e2c6e5161d3f23a18cc6a3d7847",
+      "at": "2026-11-27T01:20:57.269996+00:00",
+      "secondsFromDeploymentCommit": 17.269996,
+      "durationMilliseconds": 460,
+      "nextRecordedSampleGapSeconds": 5.470501,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2634",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-866c7cc897-gv2j2",
+          "service": "gateway",
+          "deleting": true,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": false,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        },
+        {
+          "name": "gateway-866c7cc897-xcb2q",
+          "service": "gateway",
+          "deleting": true,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": false,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "a02099be86515be77187aca50e47f6387628c3b85ec02de7b19cf5cfce4e956c"
+    },
+    {
+      "index": 10,
+      "sourceLine": 11,
+      "sourceLineSha256": "86fc41f45341a3ed8469a955ea0a7659fbe65fbe5c7a7f3900e58d2f29ccd13d",
+      "at": "2026-11-27T01:21:02.740497+00:00",
+      "secondsFromDeploymentCommit": 22.740497,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.40615,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "095a68d15b905fd215a5f2140e134445d4f0f066"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "61e7b8528c29b47a3c8c8c98f616200287ebe37d337eb5105cee63aa9d544651"
+    },
+    {
+      "index": 11,
+      "sourceLine": 12,
+      "sourceLineSha256": "f99b926624ef0c03dbd41016e54e70d2980d71292ceba44c83e1ddafe6b3bcc9",
+      "at": "2026-11-27T01:21:08.146647+00:00",
+      "secondsFromDeploymentCommit": 28.146647,
+      "durationMilliseconds": 30,
+      "nextRecordedSampleGapSeconds": 0.405095,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "6fe9357d8c239fc2000a335ed53017e66d9643578e392ca5e05f8058ae6298b3"
+    },
+    {
+      "index": 12,
+      "sourceLine": 13,
+      "sourceLineSha256": "63a5f237794e26c856400b9fa4ae4c649541a36b05bd79b4c830b8ab1c33afd1",
+      "at": "2026-11-27T01:21:08.551742+00:00",
+      "secondsFromDeploymentCommit": 28.551742,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.40428,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "1f7ac47e42cd50a1d121f791282865b6e8106a02fc083f142e2461d44359cd65"
+    },
+    {
+      "index": 13,
+      "sourceLine": 14,
+      "sourceLineSha256": "697fc1efdc21a5965b660aa926a114590f7bc1a16843c4edfba70d22dd6df346",
+      "at": "2026-11-27T01:21:13.956022+00:00",
+      "secondsFromDeploymentCommit": 33.956022,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.396551,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "c157257e60fc22266cdaf86645be0d11181a001f949a65efca2fa05e15001eea"
+    },
+    {
+      "index": 14,
+      "sourceLine": 15,
+      "sourceLineSha256": "f03bc4bc5219efc543d09e33180f0d1bb9e0f0f5857988945d663e09578dce7a",
+      "at": "2026-11-27T01:21:19.352573+00:00",
+      "secondsFromDeploymentCommit": 39.352573,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.409276,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "84cba536e7907c7ccc2fc70be325de3266d1ac0e4522399953eb8e25e788a588"
+    },
+    {
+      "index": 15,
+      "sourceLine": 16,
+      "sourceLineSha256": "ec994ad437d41c5d7d89f2da80423b8414c32e1996abb7c1791ca709d070b63a",
+      "at": "2026-11-27T01:21:24.761849+00:00",
+      "secondsFromDeploymentCommit": 44.761849,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.388469,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "9b58eae858c3b6ffb606dbe911a5fbf250b3f783c6fc62d84ea8f7359515d584"
+    },
+    {
+      "index": 16,
+      "sourceLine": 17,
+      "sourceLineSha256": "ec0482a30bf8a383ff25aede5fb3e40c1229582966b8651eacfdbd36b191c5c3",
+      "at": "2026-11-27T01:21:30.150318+00:00",
+      "secondsFromDeploymentCommit": 50.150318,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.403367,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "a9ef7a1bcc62cf3d0269b58d9468c3a8d977fd39293f49db9ccf0543ba31c16d"
+    },
+    {
+      "index": 17,
+      "sourceLine": 18,
+      "sourceLineSha256": "099e63a43f1699b8c5920d63f69be91c494141494710090587652b31634b8636",
+      "at": "2026-11-27T01:21:35.553685+00:00",
+      "secondsFromDeploymentCommit": 55.553685,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.394988,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "bfc948543277130980208c0ee604c12a0940af2b5a67143c65285b75f7e3a710"
+    },
+    {
+      "index": 18,
+      "sourceLine": 19,
+      "sourceLineSha256": "a323bb70c815e820f46f501a69ad04fef56f6bf052c71b90f1d4672114d3db48",
+      "at": "2026-11-27T01:21:40.948673+00:00",
+      "secondsFromDeploymentCommit": 60.948673,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.394378,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "9fcf2d15987360c8db500101cf8376b06648c9bec69818d372a774f61f6c2e3b"
+    },
+    {
+      "index": 19,
+      "sourceLine": 20,
+      "sourceLineSha256": "2c63ab65910678d410d6d16ebe7d6e99a96917fd1f3b08752c67fbd322fe60f2",
+      "at": "2026-11-27T01:21:46.343051+00:00",
+      "secondsFromDeploymentCommit": 66.343051,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.445855,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "2e9f51857b9abc8acbb2ebcc76d0eac439146e7ec0dbc2e97afc247745375752"
+    },
+    {
+      "index": 20,
+      "sourceLine": 21,
+      "sourceLineSha256": "ac3bb60939f11c7e76e07c0dd346b049257e9db96c1be6f03ae745d1b847b80d",
+      "at": "2026-11-27T01:21:51.788906+00:00",
+      "secondsFromDeploymentCommit": 71.788906,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.415449,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "5f7f8a237d3bcc972b8122217959458c20e2facf6f0f625758e77ff12cdec87a"
+    },
+    {
+      "index": 21,
+      "sourceLine": 22,
+      "sourceLineSha256": "119655fbbe97f684548a8a7cfd050ceff67d68f939f28da6c77646828d0984a1",
+      "at": "2026-11-27T01:21:57.204355+00:00",
+      "secondsFromDeploymentCommit": 77.204355,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.407389,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "f2a9b18e1eac3add79b163863fa1a35a37f34c21c04d1b155332521a9f20a53c"
+    },
+    {
+      "index": 22,
+      "sourceLine": 23,
+      "sourceLineSha256": "06ee018a7507be8e1a60eaa5d127313f7bc9d5fa536583a2dd17ae352272afc8",
+      "at": "2026-11-27T01:22:02.611744+00:00",
+      "secondsFromDeploymentCommit": 82.611744,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.385969,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "9654281e560e57decdd5e60d473fae9e88e5b82c9a808c63018e783a4ec22f31"
+    },
+    {
+      "index": 23,
+      "sourceLine": 24,
+      "sourceLineSha256": "3e9569f9998bbbfe8dbee390e40a6c257fe0c0c0544b0b846bc868ec1b88414c",
+      "at": "2026-11-27T01:22:07.997713+00:00",
+      "secondsFromDeploymentCommit": 87.997713,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.392302,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "d267cbe9f11c5d7f750ec2857b4168f5d2fa0e3aad723c973b323fdf94112b36"
+    },
+    {
+      "index": 24,
+      "sourceLine": 25,
+      "sourceLineSha256": "8fb09312850fbe244dc1bb00723e751138d06f99bddae35259cdf7c2ca1a846c",
+      "at": "2026-11-27T01:22:13.390015+00:00",
+      "secondsFromDeploymentCommit": 93.390015,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.424445,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "5b1ec9067e4dc3e951c965f33267eeecd18053e1b32c713acb4fd81c52118f49"
+    },
+    {
+      "index": 25,
+      "sourceLine": 26,
+      "sourceLineSha256": "ac3834341d311f35c2d31638c31effacb3da6e98bce37950670d7c9ca09b3129",
+      "at": "2026-11-27T01:22:18.814460+00:00",
+      "secondsFromDeploymentCommit": 98.81446,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.389872,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "41cdb3bf8fedb619c842553c6da4f1ecc51ee5e13324997996ee9feaea69f82d"
+    },
+    {
+      "index": 26,
+      "sourceLine": 27,
+      "sourceLineSha256": "94569de702c946e8f8ef096926a70b1e4a039943b5636cacfc1608376211d325",
+      "at": "2026-11-27T01:22:24.204332+00:00",
+      "secondsFromDeploymentCommit": 104.204332,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.425055,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "40b0cf8ca71f04421b3758582416556d0e4117badeefd25f8ee3b66322b43825"
+    },
+    {
+      "index": 27,
+      "sourceLine": 28,
+      "sourceLineSha256": "10ca86d4a1dfb12cd6e4754221e4df5d9c4929e59b396557a3215c6db361a05a",
+      "at": "2026-11-27T01:22:29.629387+00:00",
+      "secondsFromDeploymentCommit": 109.629387,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.38927,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "38ae7ba5626502cdeb1fa6b2c348f8f08e521714b5b5cd92d0633d84c801d59d"
+    },
+    {
+      "index": 28,
+      "sourceLine": 29,
+      "sourceLineSha256": "87fa0bbbcac140abf8d1185b9f3036bd57f115f6c047ecf8e84cc548f3b5e583",
+      "at": "2026-11-27T01:22:35.018657+00:00",
+      "secondsFromDeploymentCommit": 115.018657,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.39562,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "e0376c8badf120f7250b794145849a8ec7de19c1bdf3566c6cb08a98a3a1fa47"
+    },
+    {
+      "index": 29,
+      "sourceLine": 30,
+      "sourceLineSha256": "096a6fb0d8a7a2a7a4f188d99c1b9034f29d82d2691d510ca414dbe59e240cc6",
+      "at": "2026-11-27T01:22:40.414277+00:00",
+      "secondsFromDeploymentCommit": 120.414277,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.411493,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "5eb25852b8e2642d0a6d39ede3dd88a754cde345869ab7883473e572fccfa4f5"
+    },
+    {
+      "index": 30,
+      "sourceLine": 31,
+      "sourceLineSha256": "dde48f58142db04405235f92d8e78b92bb902cd16e332b71f25db306d7d65f29",
+      "at": "2026-11-27T01:22:45.825770+00:00",
+      "secondsFromDeploymentCommit": 125.82577,
+      "durationMilliseconds": 460,
+      "nextRecordedSampleGapSeconds": 5.496752,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "65ba2053c0e075eb238bc8aac31067e9b2c1a9b757e8fda6518943bff1f37d98"
+    },
+    {
+      "index": 31,
+      "sourceLine": 32,
+      "sourceLineSha256": "191bf2d0a45d0a006e001b4349fd72b83f8d59ace5c95c1e6a93b0b9dd601ab4",
+      "at": "2026-11-27T01:22:51.322522+00:00",
+      "secondsFromDeploymentCommit": 131.322522,
+      "durationMilliseconds": 460,
+      "nextRecordedSampleGapSeconds": 5.461979,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "33583931781b5630a6778e80dee4f304fe021ee6ce683223ee510c21d58e32ae"
+    },
+    {
+      "index": 32,
+      "sourceLine": 33,
+      "sourceLineSha256": "c041a28d55f4e78dfa7e1f6f13ff7f753b4c4918bf219dcd735bd8a9801dc06b",
+      "at": "2026-11-27T01:22:56.784501+00:00",
+      "secondsFromDeploymentCommit": 136.784501,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.399345,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "9299f8506e6771cf7aefb099b8687df54f7c09141449ee29a5e83b2f0171e17b"
+    },
+    {
+      "index": 33,
+      "sourceLine": 34,
+      "sourceLineSha256": "f9bfe10f0db4547a156bb367407af7b3b94427db2aa34a2925bfeb9db21d6c72",
+      "at": "2026-11-27T01:23:02.183846+00:00",
+      "secondsFromDeploymentCommit": 142.183846,
+      "durationMilliseconds": 450,
+      "nextRecordedSampleGapSeconds": 5.411004,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "f8ab167aa2010cf1e81970e47f8a0b0aaec7b34bae6115da985d334f76d9263a"
+    },
+    {
+      "index": 34,
+      "sourceLine": 35,
+      "sourceLineSha256": "028fff66b523f393c2789b02af408cf8426532b9f506610ecc4866f650cae120",
+      "at": "2026-11-27T01:23:07.594850+00:00",
+      "secondsFromDeploymentCommit": 147.59485,
+      "durationMilliseconds": 1000,
+      "nextRecordedSampleGapSeconds": null,
+      "gateway": {
+        "metadata": {
+          "name": "gateway",
+          "namespace": "helmsman",
+          "uid": "7aaa121a-3142-488e-9a2b-2f67c4c40480",
+          "generation": 4,
+          "resourceVersion": "2664",
+          "deletionTimestamp": null
+        },
+        "replicas": 2,
+        "checksum": "4d5ddd0298cb35e72921309a57ec1258c2c9c3517ca7ab2d7eeefdf973cc2523",
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+          }
+        ],
+        "status": {
+          "observedGeneration": 4,
+          "replicas": 2,
+          "updatedReplicas": 2,
+          "availableReplicas": 2,
+          "readyReplicas": 2
+        }
+      },
+      "applications": [
+        {
+          "name": "helmsman-auth",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-gateway",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-inventory",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-notifications",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-orders",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-root",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        },
+        {
+          "name": "helmsman-users",
+          "sourceMatchesExpected": true,
+          "sync": {
+            "status": "Synced",
+            "revision": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb"
+          },
+          "health": "Healthy"
+        }
+      ],
+      "gatewayPods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "service": "gateway",
+          "deleting": false,
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "gateway",
+              "ready": true,
+              "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+            }
+          ]
+        }
+      ],
+      "decodedRgbSha256": "e703268b2709157433452b0bb3d5df66df5bc90118392812c7c6f94588c05a5d"
+    }
+  ],
+  "outputs": {
+    "gateway-rollout.gif": {
+      "sha256": "07c41a1705725550d5e5538363288abc001a33c71836c3294c02d5646cc8ff42",
+      "bytes": 3177452
+    },
+    "gateway-rollout-poster.png": {
+      "sha256": "5ac4ecd55b9bf803c0cf35e9aca1c19e57e735fadb8ccbaf869c6a3cf8891190",
+      "bytes": 146099
+    }
+  }
+}

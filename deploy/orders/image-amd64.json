@@ -1,0 +1,7 @@
+{
+  "image": {
+    "digest": "sha256:65aec46d575b543139261299161587e5160848491a6008c3a494d92a367d5c7e",
+    "repository": "ghcr.io/amovingman/helmsman-orders",
+    "tag": ""
+  }
+}

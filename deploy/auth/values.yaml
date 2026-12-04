@@ -1,0 +1,24 @@
+# Local fixture values; bootstrap replaces the image tag with a source-specific tag.
+serviceName: auth
+replicas: 1
+image:
+  repository: helmsman/auth
+  tag: local-placeholder
+  digest: ""
+  pullPolicy: IfNotPresent
+config:
+  HTTP_ADDR: ":8080"
+  READ_HEADER_TIMEOUT: "5s"
+  DRAIN_DELAY: "5s"
+  SHUTDOWN_TIMEOUT: "10s"
+# Created by local bootstrap; never put signing keys/passwords in values or ConfigMaps.
+existingSecret: helmsman-auth
+resources:
+  requests:
+    cpu: 50m
+    memory: 32Mi
+  limits:
+    cpu: 500m
+    memory: 96Mi
+ingress:
+  enabled: false

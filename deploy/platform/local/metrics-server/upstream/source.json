@@ -1,0 +1,8 @@
+{
+  "version": "v0.9.1",
+  "source": "https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.9.1/components.yaml",
+  "sha256": "3c7f57cdbee0f57fb0259a150e8f6d6cb4f29d72d1aa5dce8803151dd6d4c2a1",
+  "modifications": "none; local-only TLS flag, platform labels and digest pin applied by parent kustomization",
+  "compatibilitySource": "https://github.com/kubernetes-sigs/metrics-server/blob/v0.9.1/README.md#compatibility-matrix",
+  "minimumKubernetesVersion": "1.34"
+}

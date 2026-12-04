@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "evidenceComplete": true,
+  "targetMet": false,
+  "goals": {
+    "preparationScheduleAccounting": false,
+    "steadySuccessfulThroughput": false,
+    "steadyP99Latency": false,
+    "steadyBusinessErrorRate": false,
+    "steadyHTTPErrorRate": false,
+    "steadyCheckFailureRate": false,
+    "overallBusinessErrorRate": false,
+    "overallHTTPErrorRate": false,
+    "overallCheckFailureRate": false,
+    "zeroDroppedIterations": false
+  },
+  "requested": {
+    "arrivalRatePerSecond": 2000,
+    "warmupSeconds": 30,
+    "rampSeconds": 60,
+    "steadySeconds": 300,
+    "steadyStartsAtSeconds": 90,
+    "targetSuccessfulRequestsPerSecond": 2000,
+    "targetP99Milliseconds": 250
+  },
+  "testRunDurationMs": 390785.31,
+  "overall": {
+    "businessRequests": 309291,
+    "successfulRequests": 303496,
+    "businessFailures": 5795,
+    "completedIterations": 309291,
+    "droppedIterations": 351895,
+    "requestTimeouts": 5751,
+    "httpRequests": 309292,
+    "httpFailures": 5795,
+    "httpFailureRate": 0.01873633976953817,
+    "failedChecks": 5795,
+    "checkFailureRate": 0.018736400347892437,
+    "businessFailureRate": 0.018736400347892437,
+    "requestTimeoutRate": 0.018594139499694462,
+    "p99Milliseconds": 2888.9473,
+    "durationSeconds": 390.78531,
+    "nominalScheduledRequests": 661200.0,
+    "actualScheduledRequests": 661186,
+    "businessRequestsPerSecond": 791.4601498198589,
+    "successfulRequestsPerSecond": 776.6310355934311
+  },
+  "steady": {
+    "businessRequests": 267049,
+    "successfulRequests": 261254,
+    "businessFailures": 5795,
+    "completedIterations": 267049,
+    "droppedIterations": 332951,
+    "requestTimeouts": 5751,
+    "httpRequests": 267049,
+    "httpFailures": 5795,
+    "httpFailureRate": 0.02170013742796266,
+    "failedChecks": 5795,
+    "checkFailureRate": 0.02170013742796266,
+    "businessFailureRate": 0.02170013742796266,
+    "requestTimeoutRate": 0.021535373658017817,
+    "p99Milliseconds": 2913.3359199999995,
+    "durationSeconds": 300,
+    "nominalScheduledRequests": 600000,
+    "actualScheduledRequests": 600000,
+    "businessRequestsPerSecond": 890.1633333333333,
+    "successfulRequestsPerSecond": 870.8466666666667
+  },
+  "preparation": {
+    "durationSeconds": 90,
+    "nominalScheduledRequests": 61200.0,
+    "accountedArrivals": 61186,
+    "scheduleDifference": -14.0,
+    "unaccountedScheduledArrivals": 14.0,
+    "completedIterations": 42242,
+    "reportedDroppedIterations": 18944,
+    "scheduleFullyAccounted": false,
+    "interpretation": "Preparation scheduling deficit is retained separately; it is not relabeled as a k6 dropped iteration or excluded from goal evaluation",
+    "successfulRequests": 42242,
+    "businessFailures": 0,
+    "httpFailures": 0,
+    "requestTimeouts": 0
+  },
+  "generator": {
+    "peakActiveVUs": 1147,
+    "maxInitializedVUs": 1200,
+    "configuredVUBound": 1200
+  },
+  "firstSuccessfulPreparationRequestAt": 1796021917.369,
+  "screenshotCapturedDuringSteady": true,
+  "capture": {
+    "startedAtEpochSeconds": 1796022157.616863,
+    "derivedSteadyStartEpochSeconds": 1796022007.369,
+    "derivedSteadyEndEpochSeconds": 1796022306.712004,
+    "endBoundOrigin": "pre-Popen UTC timestamp plus complete scenario schedule; excludes graceful stop",
+    "clockMarginSeconds": 1,
+    "completedAtEpochSeconds": 1796022176.4311838,
+    "wallMinusMonotonicSeconds": -0.00111
+  },
+  "scaling": {
+    "gateway": {
+      "readyScaleOutObserved": true,
+      "aboveTargetCPUObserved": true,
+      "peakReadyReplicas": 4,
+      "peakDesiredReplicas": 4
+    },
+    "orders": {
+      "readyScaleOutObserved": true,
+      "aboveTargetCPUObserved": true,
+      "peakReadyReplicas": 4,
+      "peakDesiredReplicas": 4
+    }
+  },
+  "observations": {
+    "budgetSeconds": 15,
+    "attempted": 52,
+    "validDuringLoad": 44,
+    "holes": 7,
+    "outsideLoadLifetime": 1,
+    "observationComplete": false
+  },
+  "collectorSourceSha256": {
+    "scripts/run-performance.py": "d1c228be9c6f6a91618c63218abf33ca102c7cacc1d792445713ae315de67367",
+    "scripts/performance-capacity-worker.py": "05acd60ebe4bf90047852301e9b84ec764be490e9f44ba073675e11ca292e27b"
+  },
+  "executionEnvironment": "ARM64 Mac runs k6 and headless Chrome; native ARM64 Colima VM runs kind and monitoring on the same laptop; not native AMD64"
+}

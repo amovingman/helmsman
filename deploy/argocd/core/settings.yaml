@@ -1,0 +1,24 @@
+# Annotation tracking preserves the existing Helm release labels/selectors.
+# https://argo-cd.readthedocs.io/en/stable/user-guide/resource_tracking/
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+data:
+  application.resourceTrackingMethod: annotation
+  timeout.reconciliation: 15s
+  timeout.reconciliation.jitter: 0s
+  # Application health is not propagated by default. Observers must also check
+  # every child's sync revision and health, rather than trusting root alone.
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cmd-params-cm
+data:
+  controller.status.processors: "2"
+  controller.operation.processors: "1"
+  controller.kubectl.parallelism.limit: "2"
+  controller.self.heal.timeout.seconds: "5"
+  reposerver.parallelism.limit: "1"
+  reposerver.git.lsremote.parallelism.limit: "1"

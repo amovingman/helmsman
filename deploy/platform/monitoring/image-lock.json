@@ -1,0 +1,29 @@
+{
+  "verifiedAt": "2026-11-26",
+  "verification": "Official GitHub release APIs and docker buildx imagetools inspect; immutable multiarch image indexes include AMD64 and ARM64.",
+  "images": {
+    "prometheus": {
+      "version": "3.16.0",
+      "image": "quay.io/prometheus/prometheus:v3.16.0@sha256:9332054523223e2ddc18d8101799d54a4a8d823b030c53216f063a6c117773cd",
+      "platforms": ["linux/amd64", "linux/arm64", "linux/arm/v7", "linux/ppc64le", "linux/riscv64", "linux/s390x"],
+      "releaseApi": "https://api.github.com/repos/prometheus/prometheus/releases/tags/v3.16.0",
+      "source": "https://github.com/prometheus/prometheus/releases/tag/v3.16.0"
+    },
+    "grafana": {
+      "version": "13.3.2",
+      "image": "docker.io/grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101",
+      "platforms": ["linux/amd64", "linux/arm64", "linux/arm/v7"],
+      "releaseApi": "https://api.github.com/repos/grafana/grafana/releases/tags/v13.3.2",
+      "source": "https://github.com/grafana/grafana/releases/tag/v13.3.2"
+    },
+    "kube-state-metrics": {
+      "version": "2.20.0",
+      "image": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0@sha256:42cfe3723a5f058171c627537fb57a3ea0f26e4380fa18555a95cb1a1b4cfc5b",
+      "platforms": ["linux/amd64", "linux/arm64", "linux/arm/v7", "linux/ppc64le", "linux/s390x"],
+      "releaseApi": "https://api.github.com/repos/kubernetes/kube-state-metrics/releases/tags/v2.20.0",
+      "source": "https://github.com/kubernetes/kube-state-metrics/releases/tag/v2.20.0",
+      "clientGo": "0.36.3",
+      "clientGoSource": "https://raw.githubusercontent.com/kubernetes/kube-state-metrics/v2.20.0/go.mod"
+    }
+  }
+}

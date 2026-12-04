@@ -1,0 +1,15 @@
+{
+  "trialCount": 5,
+  "everyDurationSeconds": [
+    28.347101,
+    44.00509,
+    44.430448,
+    34.334231,
+    17.480525
+  ],
+  "medianSeconds": 34.334231,
+  "maxSeconds": 44.430448,
+  "allUnder90Seconds": true,
+  "allAvailabilityGoalsMet": true,
+  "clock": "same runner UTC and monotonic; Git committer timestamps have one-second resolution; first complete readiness observation is an upper bound"
+}

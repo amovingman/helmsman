@@ -1,0 +1,7 @@
+{
+  "image": {
+    "digest": "sha256:c87bbc85eccc59f4aca3538ed87427e7e2634318ffe489f3434c4f727b5e70b8",
+    "repository": "ghcr.io/amovingman/helmsman-notifications",
+    "tag": ""
+  }
+}

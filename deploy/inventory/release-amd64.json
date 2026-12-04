@@ -1,0 +1,11 @@
+{
+  "configDigest": "sha256:285fbb9c14f246a931b865731c24956485f6c9d745220d7091adbca9f7d22431",
+  "platform": "linux/amd64",
+  "publicationRunId": "45928327675",
+  "reference": "ghcr.io/amovingman/helmsman-inventory@sha256:4cce46286cb3cdb68df57f4576194d910bdb872b4b831503dd4a651cfaba3ce2",
+  "schemaVersion": 1,
+  "service": "inventory",
+  "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+  "sourceGitSha": "119a21b77d038be35b5a7bd3d2fd3b77ba3417f1",
+  "verificationManifestSha256": "27ce963c7f8a0bf0e54dfc381cafb93c36f7b50372e03699b7669d895eef6e1d"
+}

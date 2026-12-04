@@ -1,0 +1,61 @@
+serviceName: gateway
+
+# Supply the built service image in per-service values or --set overrides.
+# Use a versioned local build tag or a registry digest; never a moving latest tag.
+image:
+  repository: ""
+  tag: ""
+  digest: ""
+  pullPolicy: IfNotPresent
+# Names only; registry credentials are provisioned outside Git and Helm.
+imagePullSecrets: []
+
+replicas: 1
+# An HPA-owned Deployment omits fixed replicas; the fixed profile stays default.
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 60
+  scaleDownStabilizationWindowSeconds: 60
+
+config:
+  HTTP_ADDR: ":8080"
+  READ_HEADER_TIMEOUT: "5s"
+  DRAIN_DELAY: "5s"
+  SHUTDOWN_TIMEOUT: "10s"
+# Name only. Secret material is created outside Helm and never stored in values.
+existingSecret: ""
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "32Mi"
+  limits:
+    cpu: "500m"
+    memory: "128Mi"
+
+# The app owns draining after SIGTERM; a distroless image has no shell preStop.
+# Grace must cover drain + shutdown + at least five seconds of scheduling margin.
+terminationGracePeriodSeconds: 25
+minReadySeconds: 2
+progressDeadlineSeconds: 120
+rollingUpdate:
+  maxSurge: 1
+
+readinessProbe:
+  initialDelaySeconds: 0
+  periodSeconds: 1
+  timeoutSeconds: 1
+  failureThreshold: 1
+livenessProbe:
+  initialDelaySeconds: 1
+  periodSeconds: 5
+  timeoutSeconds: 1
+  failureThreshold: 3
+
+ingress:
+  enabled: false
+  className: traefik
+  hostname: helmsman.local
+  path: /

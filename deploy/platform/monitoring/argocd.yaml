@@ -1,0 +1,41 @@
+# Bootstrap only; the platform Application manages the sibling kustomization.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: helmsman-monitoring
+  namespace: argocd
+spec:
+  sourceRepos:
+    - ssh://git@ssh.github.com:443/amovingman/Helmsman.git
+  destinations:
+    - namespace: helmsman-monitoring
+      server: https://kubernetes.default.svc
+    - namespace: helmsman
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - {group: apps, kind: Deployment}
+    - {group: '', kind: Service}
+    - {group: '', kind: ServiceAccount}
+    - {group: '', kind: ConfigMap}
+    - {group: '', kind: PersistentVolumeClaim}
+    - {group: rbac.authorization.k8s.io, kind: Role}
+    - {group: rbac.authorization.k8s.io, kind: RoleBinding}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: helmsman-monitoring
+  namespace: argocd
+spec:
+  project: helmsman-monitoring
+  source:
+    repoURL: ssh://git@ssh.github.com:443/amovingman/Helmsman.git
+    targetRevision: main
+    path: deploy/platform/monitoring
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: helmsman-monitoring
+  syncPolicy:
+    automated: {enabled: true, prune: true, selfHeal: true, allowEmpty: false}
+    syncOptions: [PruneLast=true, FailOnSharedResource=true]

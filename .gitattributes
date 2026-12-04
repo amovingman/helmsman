@@ -1,0 +1,5 @@
+# Preserve standard CSV record endings in generated evidence.
+*.csv whitespace=cr-at-eol
+# Retain raw tool progress output exactly, including upstream padding/CRs.
+docs/evidence/**/*.log -whitespace
+docs/evidence/**/*.txt -whitespace

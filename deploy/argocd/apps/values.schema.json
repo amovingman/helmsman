@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "repoURL",
+    "targetRevision",
+    "imageArchitecture",
+    "imageMode",
+    "imagePullSecret",
+    "autoscalingEnabled",
+    "sourceFingerprint",
+    "gatewayReadHeaderTimeout"
+  ],
+  "properties": {
+    "autoscalingEnabled": {"type": "boolean"},
+    "imagePullSecret": {
+      "type": "string",
+      "maxLength": 253,
+      "pattern": "^(?:|[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*)$"
+    },
+    "imageMode": {
+      "type": "string",
+      "enum": ["local", "published"]
+    },
+    "repoURL": {
+      "type": "string",
+      "pattern": "^(ssh://git@ssh\\.github\\.com:443/amovingman/Helmsman\\.git|http://[a-z0-9][a-z0-9.-]*(:[0-9]+)?/[a-zA-Z0-9._/-]+\\.git)$"
+    },
+    "targetRevision": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._/-]*$"
+    },
+    "imageArchitecture": {
+      "type": "string",
+      "enum": [
+        "arm64",
+        "amd64"
+      ]
+    },
+    "sourceFingerprint": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "gatewayReadHeaderTimeout": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*(ms|s|m)$"
+    }
+  }
+}

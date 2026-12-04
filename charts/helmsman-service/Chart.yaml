@@ -1,0 +1,7 @@
+apiVersion: v2
+name: helmsman-service
+description: Shared workload and lifecycle controls for Helmsman's six Go services
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+kubeVersion: ">=1.30.0-0"

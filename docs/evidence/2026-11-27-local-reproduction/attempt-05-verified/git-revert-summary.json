@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "startedAt": "2026-11-27T18:37:37.757851+00:00",
+  "completedAt": "2026-11-27T18:39:07.112931+00:00",
+  "scriptSha256": "873b05691bd1f866256ddbba2103bb18fd1b14588c1da01917a7f47bcb84d7ab",
+  "baselineGitSha": "d02e8ffbdbe01641c29e131e0c63ef5b7dc0229c",
+  "releaseGitSha": "793cce6e73cf638537ff1f36683a72e2b9675c22",
+  "rollbackGitSha": "c4834109bedc872ba386b03db9796717fc11d861",
+  "gitRevert": {
+    "revertedCommit": "793cce6e73cf638537ff1f36683a72e2b9675c22",
+    "baselineTree": "ed92191d6b390d04185d1875e7579f4ed8822df8",
+    "revertedIndexTree": "ed92191d6b390d04185d1875e7579f4ed8822df8",
+    "changedPaths": [
+      "deploy/argocd/apps/values.yaml"
+    ]
+  },
+  "exactBaselineTreeRestored": true,
+  "allCanonicalRuntimeImagesUnchanged": true,
+  "verifiedStages": [
+    {
+      "status": "passed",
+      "observedAt": "2026-11-27T18:37:39.989399+00:00",
+      "gitSha": "d02e8ffbdbe01641c29e131e0c63ef5b7dc0229c",
+      "readHeaderTimeout": "5s",
+      "applicationCount": 7,
+      "deploymentCount": 6
+    },
+    {
+      "status": "passed",
+      "observedAt": "2026-11-27T18:38:22.597887+00:00",
+      "gitSha": "793cce6e73cf638537ff1f36683a72e2b9675c22",
+      "readHeaderTimeout": "6s",
+      "applicationCount": 7,
+      "deploymentCount": 6
+    },
+    {
+      "status": "passed",
+      "observedAt": "2026-11-27T18:39:07.089494+00:00",
+      "gitSha": "c4834109bedc872ba386b03db9796717fc11d861",
+      "readHeaderTimeout": "5s",
+      "applicationCount": 7,
+      "deploymentCount": 6
+    }
+  ],
+  "sourceReceiptSha256": "5a13908a46f7cf015b075e5d51aae1a5c4230cc85794b09c4151463316b5e08b"
+}

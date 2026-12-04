@@ -1,0 +1,10 @@
+# Explicit native/local measurement profile; enable with the root Git flag.
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 60
+  scaleDownStabilizationWindowSeconds: 60
+resources:
+  requests:
+    cpu: 20m

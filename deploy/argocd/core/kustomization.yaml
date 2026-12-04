@@ -1,0 +1,24 @@
+# Local, non-HA core control plane. Upstream stays byte-for-byte intact.
+# Source: https://argo-cd.readthedocs.io/en/stable/operator-manual/core/
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: argocd
+resources:
+  - upstream/core-install.yaml
+images:
+  - name: quay.io/argoproj/argocd
+    newTag: v3.6.3
+    digest: sha256:f2e45010dbd6aeff01b845d212b436b2d8e7f44d90d437274906c2ab21e59e0d
+  - name: public.ecr.aws/docker/library/redis
+    # Use the official registry: the ECR mirror returned a shared data-limit 429.
+    # The verified multi-platform bytes/digest are identical at both registries.
+    newName: docker.io/library/redis
+    newTag: 8.10.1-alpine
+    digest: sha256:ef216d85ec44f4fdf7c0e6df2d1757a4734ed32fbb278cabd3181b5a27353b79
+replicas:
+  # This checkpoint uses explicit Applications, not ApplicationSets.
+  - name: argocd-applicationset-controller
+    count: 0
+patches:
+  - path: settings.yaml
+  - path: resources.yaml

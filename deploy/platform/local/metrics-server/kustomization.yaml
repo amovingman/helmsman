@@ -1,0 +1,27 @@
+# Local kind only: kind's kubelet serving certificate is not a trusted cluster CA chain.
+# The upstream release stays byte-for-byte intact; never apply this TLS bypass to EKS.
+# Source: https://github.com/kubernetes-sigs/metrics-server/blob/v0.9.1/README.md#requirements
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - upstream/components.yaml
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: helmsman-platform
+    includeSelectors: false
+    includeTemplates: true
+images:
+  - name: registry.k8s.io/metrics-server/metrics-server
+    newTag: v0.9.1
+    digest: sha256:9b0ba1926e1d3089673f45461c3c1416109dea33b3ba3434048defd380df329b
+patches:
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: metrics-server
+      namespace: kube-system
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --kubelet-insecure-tls

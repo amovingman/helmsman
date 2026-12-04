@@ -1,0 +1,12 @@
+# Both root and children must use this same repository and revision.
+repoURL: ssh://git@ssh.github.com:443/amovingman/Helmsman.git
+targetRevision: main
+imageArchitecture: arm64
+imageMode: local
+# Optional namespace Secret name for published private images; never credentials.
+imagePullSecret: ""
+# Opt in through committed Git values; the idle release profile stays fixed.
+autoscalingEnabled: false
+# Baseline local profile; bootstrap overrides this with verified current build inputs.
+sourceFingerprint: d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb
+gatewayReadHeaderTimeout: 5s

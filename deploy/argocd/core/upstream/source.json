@@ -1,0 +1,7 @@
+{
+  "version": "v3.6.3",
+  "url": "https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.3/manifests/core-install.yaml",
+  "sha256": "62c72e700b741f537da8ffaca03b2b3c179686eead28b8495b34ba21ceae26e7",
+  "retrievedAt": "2026-11-24",
+  "license": "Apache-2.0"
+}

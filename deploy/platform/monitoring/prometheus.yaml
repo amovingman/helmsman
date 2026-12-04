@@ -1,0 +1,49 @@
+# Prometheus v3.16 uses config retention; command-line retention flags are deprecated.
+# https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+global:
+  scrape_interval: 5s
+  scrape_timeout: 3s
+  evaluation_interval: 15s
+storage:
+  tsdb:
+    retention:
+      time: 6h
+      size: 256MB
+rule_files:
+  - /etc/prometheus/rules/*.yaml
+scrape_configs:
+  - job_name: helmsman-services
+    honor_labels: true
+    metrics_path: /metrics
+    scrape_interval: 5s
+    scrape_timeout: 3s
+    kubernetes_sd_configs:
+      - role: pod
+        namespaces:
+          names: [helmsman]
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_namespace]
+        action: keep
+        regex: helmsman
+      - source_labels: [__meta_kubernetes_pod_label_app_kubernetes_io_name]
+        action: keep
+        regex: gateway|auth|users|orders|inventory|notifications
+      - source_labels: [__meta_kubernetes_pod_phase]
+        action: keep
+        regex: Running
+      - source_labels: [__meta_kubernetes_pod_ready]
+        action: keep
+        regex: "true"
+      - source_labels: [__meta_kubernetes_pod_container_port_name, __meta_kubernetes_pod_container_port_number]
+        action: keep
+        regex: http;8080
+      - source_labels: [__meta_kubernetes_pod_label_app_kubernetes_io_name]
+        target_label: service
+      - source_labels: [__meta_kubernetes_namespace]
+        target_label: namespace
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: pod
+  - job_name: kube-state-metrics
+    # KSM's exported namespace label identifies application resources. Do not mask it.
+    static_configs:
+      - targets: [kube-state-metrics:8080]

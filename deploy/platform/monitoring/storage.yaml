@@ -1,0 +1,25 @@
+# Local kind only: standard is kind's local-path provisioner, not an EKS storage class.
+# Recreate Deployments reuse these claims; cluster deletion still deletes local data.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: prometheus-data
+  namespace: helmsman-monitoring
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: standard
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: grafana-data
+  namespace: helmsman-monitoring
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: standard
+  resources:
+    requests:
+      storage: 1Gi

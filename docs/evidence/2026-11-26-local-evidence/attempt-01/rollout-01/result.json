@@ -1,0 +1,337 @@
+{
+  "index": 1,
+  "evidenceComplete": true,
+  "startedAt": "2026-11-27T01:19:30.736802+00:00",
+  "workload": {
+    "rate": 25,
+    "durationSeconds": 180,
+    "preAllocatedVUs": 120
+  },
+  "baselineGitSha": "095a68d15b905fd215a5f2140e134445d4f0f066",
+  "baselineImages": {
+    "auth": {
+      "service": "auth",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-auth@sha256:d6daba29747eb23c7da0238169a9bbccc1284c67108c22254c31748b684aafad",
+      "configDigest": "sha256:c3a9903ef2c34c3dc19407ff64908911922d2d977bb717bc96314af2debb6e4e",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "2676c64eba418320e5ccf7aa75d398cd9b8f6c01c01a2086270ea3290c8ddde0",
+      "digest": "sha256:d6daba29747eb23c7da0238169a9bbccc1284c67108c22254c31748b684aafad"
+    },
+    "users": {
+      "service": "users",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-users@sha256:cf32461b2155b668e434e51a5ab4c0ef934b73876f3d4c5d995f6ff4ec832a0f",
+      "configDigest": "sha256:0e0ad99e01322db888546c8bd87ffeebf6aab1c3ffccaa9778a018d4f7598a1c",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "2676c64eba418320e5ccf7aa75d398cd9b8f6c01c01a2086270ea3290c8ddde0",
+      "digest": "sha256:cf32461b2155b668e434e51a5ab4c0ef934b73876f3d4c5d995f6ff4ec832a0f"
+    },
+    "inventory": {
+      "service": "inventory",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-inventory@sha256:9417a54b5cd1c524bb2dd4238f39533f04c11d2877973dcc65e965b854896724",
+      "configDigest": "sha256:a3e82b1b5dfc934c7fcc6448f43943717831f6fdf515613f1221392d2b8ea673",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "2676c64eba418320e5ccf7aa75d398cd9b8f6c01c01a2086270ea3290c8ddde0",
+      "digest": "sha256:9417a54b5cd1c524bb2dd4238f39533f04c11d2877973dcc65e965b854896724"
+    },
+    "notifications": {
+      "service": "notifications",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-notifications@sha256:b7880c244a5f789f284ad87079444b3e2f2f1e7d70e1749321f45ed3065cf586",
+      "configDigest": "sha256:c046a646c9eddc5ac5d9c95ae630ec9d83175046b6b4c6e021c5ea182598b9b6",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "2676c64eba418320e5ccf7aa75d398cd9b8f6c01c01a2086270ea3290c8ddde0",
+      "digest": "sha256:b7880c244a5f789f284ad87079444b3e2f2f1e7d70e1749321f45ed3065cf586"
+    },
+    "orders": {
+      "service": "orders",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-orders@sha256:45b2477f2b54af9d766e4bd1cb862849c7ce353c1d681f6946d3b81c2736d082",
+      "configDigest": "sha256:75d2700589e9bda6117aa50fbd7f6d927c48773e0f67529a5e8811785bdcd865",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "2676c64eba418320e5ccf7aa75d398cd9b8f6c01c01a2086270ea3290c8ddde0",
+      "digest": "sha256:45b2477f2b54af9d766e4bd1cb862849c7ce353c1d681f6946d3b81c2736d082"
+    },
+    "gateway": {
+      "service": "gateway",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-gateway@sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab",
+      "configDigest": "sha256:f07978c462b510310643b613f4f488a38784df611eaa974c3837bddfd837f001",
+      "sourceGitSha": "c97005e44dae4a7eb65830d066fcef2c8378a610",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "a9c4ee8b978ce1bdf0dddaeb2520fb0332867a29c54d08c9d0c76db09f92c295",
+      "digest": "sha256:a84e8bef19ba1c203a67d31acbe7f0dc475b0e41cffc962115f6608f5e8bf7ab"
+    }
+  },
+  "baselineHPAs": [
+    {
+      "name": "gateway",
+      "min": 2,
+      "max": 4,
+      "targetCPU": 60,
+      "cpuUtilization": 15,
+      "cpuRequest": "20m",
+      "currentReplicas": 2,
+      "desiredReplicas": 2,
+      "deploymentReplicas": 2,
+      "readyReplicas": 2,
+      "fullyReady": true,
+      "replicaIgnored": true,
+      "metricsValid": true,
+      "conditions": {
+        "AbleToScale": "True",
+        "ScalingActive": "True",
+        "ScalingLimited": "True"
+      },
+      "behavior": {
+        "scaleDown": {
+          "policies": [
+            {
+              "periodSeconds": 30,
+              "type": "Pods",
+              "value": 1
+            }
+          ],
+          "selectPolicy": "Max",
+          "stabilizationWindowSeconds": 60
+        },
+        "scaleUp": {
+          "policies": [
+            {
+              "periodSeconds": 15,
+              "type": "Pods",
+              "value": 1
+            }
+          ],
+          "selectPolicy": "Max",
+          "stabilizationWindowSeconds": 0
+        }
+      }
+    },
+    {
+      "name": "orders",
+      "min": 1,
+      "max": 4,
+      "targetCPU": 60,
+      "cpuUtilization": 5,
+      "cpuRequest": "20m",
+      "currentReplicas": 1,
+      "desiredReplicas": 1,
+      "deploymentReplicas": 1,
+      "readyReplicas": 1,
+      "fullyReady": true,
+      "replicaIgnored": true,
+      "metricsValid": true,
+      "conditions": {
+        "AbleToScale": "True",
+        "ScalingActive": "True",
+        "ScalingLimited": "False"
+      },
+      "behavior": {
+        "scaleDown": {
+          "policies": [
+            {
+              "periodSeconds": 30,
+              "type": "Pods",
+              "value": 1
+            }
+          ],
+          "selectPolicy": "Max",
+          "stabilizationWindowSeconds": 60
+        },
+        "scaleUp": {
+          "policies": [
+            {
+              "periodSeconds": 15,
+              "type": "Pods",
+              "value": 1
+            }
+          ],
+          "selectPolicy": "Max",
+          "stabilizationWindowSeconds": 0
+        }
+      }
+    }
+  ],
+  "observerStartedAt": "2026-11-27T01:20:08.043611+00:00",
+  "firstBusinessRequestStartedAt": "2026-11-27T01:20:07.985000+00:00",
+  "deploymentGitSha": "ab46237295dcdeeb9fc14ba3be080bb5b6d59cdb",
+  "deploymentCommitAt": "2026-11-27T01:20:40Z",
+  "releasedImages": {
+    "auth": {
+      "service": "auth",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-auth@sha256:d6daba29747eb23c7da0238169a9bbccc1284c67108c22254c31748b684aafad",
+      "configDigest": "sha256:c3a9903ef2c34c3dc19407ff64908911922d2d977bb717bc96314af2debb6e4e",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "2676c64eba418320e5ccf7aa75d398cd9b8f6c01c01a2086270ea3290c8ddde0",
+      "digest": "sha256:d6daba29747eb23c7da0238169a9bbccc1284c67108c22254c31748b684aafad"
+    },
+    "users": {
+      "service": "users",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-users@sha256:cf32461b2155b668e434e51a5ab4c0ef934b73876f3d4c5d995f6ff4ec832a0f",
+      "configDigest": "sha256:0e0ad99e01322db888546c8bd87ffeebf6aab1c3ffccaa9778a018d4f7598a1c",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "2676c64eba418320e5ccf7aa75d398cd9b8f6c01c01a2086270ea3290c8ddde0",
+      "digest": "sha256:cf32461b2155b668e434e51a5ab4c0ef934b73876f3d4c5d995f6ff4ec832a0f"
+    },
+    "inventory": {
+      "service": "inventory",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-inventory@sha256:9417a54b5cd1c524bb2dd4238f39533f04c11d2877973dcc65e965b854896724",
+      "configDigest": "sha256:a3e82b1b5dfc934c7fcc6448f43943717831f6fdf515613f1221392d2b8ea673",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "2676c64eba418320e5ccf7aa75d398cd9b8f6c01c01a2086270ea3290c8ddde0",
+      "digest": "sha256:9417a54b5cd1c524bb2dd4238f39533f04c11d2877973dcc65e965b854896724"
+    },
+    "notifications": {
+      "service": "notifications",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-notifications@sha256:b7880c244a5f789f284ad87079444b3e2f2f1e7d70e1749321f45ed3065cf586",
+      "configDigest": "sha256:c046a646c9eddc5ac5d9c95ae630ec9d83175046b6b4c6e021c5ea182598b9b6",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "2676c64eba418320e5ccf7aa75d398cd9b8f6c01c01a2086270ea3290c8ddde0",
+      "digest": "sha256:b7880c244a5f789f284ad87079444b3e2f2f1e7d70e1749321f45ed3065cf586"
+    },
+    "orders": {
+      "service": "orders",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-orders@sha256:45b2477f2b54af9d766e4bd1cb862849c7ce353c1d681f6946d3b81c2736d082",
+      "configDigest": "sha256:75d2700589e9bda6117aa50fbd7f6d927c48773e0f67529a5e8811785bdcd865",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "2676c64eba418320e5ccf7aa75d398cd9b8f6c01c01a2086270ea3290c8ddde0",
+      "digest": "sha256:45b2477f2b54af9d766e4bd1cb862849c7ce353c1d681f6946d3b81c2736d082"
+    },
+    "gateway": {
+      "service": "gateway",
+      "platform": "linux/amd64",
+      "reference": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60",
+      "configDigest": "sha256:5d769b66c1bae579a35cfc8361a053dd5371a9c3c9ec35b31695f3ef611cf1a4",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+      "verificationManifestSha256": "2676c64eba418320e5ccf7aa75d398cd9b8f6c01c01a2086270ea3290c8ddde0",
+      "digest": "sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60"
+    }
+  },
+  "readyObservedAt": "2026-11-27T01:21:08.347101+00:00",
+  "runtimeImages": [
+    {
+      "service": "auth",
+      "reference": "ghcr.io/amovingman/helmsman-auth@sha256:d6daba29747eb23c7da0238169a9bbccc1284c67108c22254c31748b684aafad",
+      "configDigest": "sha256:c3a9903ef2c34c3dc19407ff64908911922d2d977bb717bc96314af2debb6e4e",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "pods": [
+        {
+          "name": "auth-6b55f94fff-s844t",
+          "imageID": "ghcr.io/amovingman/helmsman-auth@sha256:d6daba29747eb23c7da0238169a9bbccc1284c67108c22254c31748b684aafad",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "service": "gateway",
+      "reference": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60",
+      "configDigest": "sha256:5d769b66c1bae579a35cfc8361a053dd5371a9c3c9ec35b31695f3ef611cf1a4",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "pods": [
+        {
+          "name": "gateway-6568ccfcc4-7nbst",
+          "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60",
+          "ready": true
+        },
+        {
+          "name": "gateway-6568ccfcc4-n68m8",
+          "imageID": "ghcr.io/amovingman/helmsman-gateway@sha256:3f46e801d503f65bb5b193f0b1e95303ec58aed87218bb43abfccb27780afe60",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "service": "inventory",
+      "reference": "ghcr.io/amovingman/helmsman-inventory@sha256:9417a54b5cd1c524bb2dd4238f39533f04c11d2877973dcc65e965b854896724",
+      "configDigest": "sha256:a3e82b1b5dfc934c7fcc6448f43943717831f6fdf515613f1221392d2b8ea673",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "pods": [
+        {
+          "name": "inventory-5c7d5b445b-49mwk",
+          "imageID": "ghcr.io/amovingman/helmsman-inventory@sha256:9417a54b5cd1c524bb2dd4238f39533f04c11d2877973dcc65e965b854896724",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "service": "notifications",
+      "reference": "ghcr.io/amovingman/helmsman-notifications@sha256:b7880c244a5f789f284ad87079444b3e2f2f1e7d70e1749321f45ed3065cf586",
+      "configDigest": "sha256:c046a646c9eddc5ac5d9c95ae630ec9d83175046b6b4c6e021c5ea182598b9b6",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "pods": [
+        {
+          "name": "notifications-7d5dc6674f-cqx27",
+          "imageID": "ghcr.io/amovingman/helmsman-notifications@sha256:b7880c244a5f789f284ad87079444b3e2f2f1e7d70e1749321f45ed3065cf586",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "service": "orders",
+      "reference": "ghcr.io/amovingman/helmsman-orders@sha256:45b2477f2b54af9d766e4bd1cb862849c7ce353c1d681f6946d3b81c2736d082",
+      "configDigest": "sha256:75d2700589e9bda6117aa50fbd7f6d927c48773e0f67529a5e8811785bdcd865",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "pods": [
+        {
+          "name": "orders-59dfb455c5-hsjxm",
+          "imageID": "ghcr.io/amovingman/helmsman-orders@sha256:45b2477f2b54af9d766e4bd1cb862849c7ce353c1d681f6946d3b81c2736d082",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "service": "users",
+      "reference": "ghcr.io/amovingman/helmsman-users@sha256:cf32461b2155b668e434e51a5ab4c0ef934b73876f3d4c5d995f6ff4ec832a0f",
+      "configDigest": "sha256:0e0ad99e01322db888546c8bd87ffeebf6aab1c3ffccaa9778a018d4f7598a1c",
+      "sourceGitSha": "3c091744a15097fe1f5870fa68fe2228fc4158fd",
+      "pods": [
+        {
+          "name": "users-7745dbf694-qrvm4",
+          "imageID": "ghcr.io/amovingman/helmsman-users@sha256:cf32461b2155b668e434e51a5ab4c0ef934b73876f3d4c5d995f6ff4ec832a0f",
+          "ready": true
+        }
+      ]
+    }
+  ],
+  "deploymentCommitToObservedReadySeconds": 28.347101,
+  "wallMinusMonotonicSeconds": -3e-06,
+  "postReadyScheduledTrafficSecondsLowerBound": 118.638,
+  "traffic": {
+    "evidenceComplete": true,
+    "businessRequests": 4501,
+    "successfulRequests": 4501,
+    "businessFailures": 0,
+    "httpFailureRate": 0,
+    "failedChecks": 0,
+    "requestTimeouts": 0,
+    "droppedIterations": 0,
+    "scheduledRequests": 4500,
+    "scheduledRate": 25,
+    "durationSeconds": 180,
+    "testRunDurationMs": 180018.943494,
+    "boundaryExtraIteration": 1,
+    "p99Milliseconds": 8.550833,
+    "availabilityGoalMet": true
+  },
+  "under90Seconds": true,
+  "completedAt": "2026-11-27T01:23:12.800401+00:00"
+}

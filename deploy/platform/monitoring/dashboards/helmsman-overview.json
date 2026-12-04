@@ -1,0 +1,429 @@
+{
+  "id": null,
+  "uid": "helmsman-overview",
+  "title": "Helmsman service overview",
+  "description": "Business RED signals and Kubernetes replica state. Rates and histogram p99 use 5-minute windows; replica state is current. Missing series are not health checks. Source: https://grafana.com/docs/grafana/latest/administration/provisioning/",
+  "tags": [
+    "helmsman",
+    "gitops"
+  ],
+  "timezone": "utc",
+  "editable": false,
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "annotations": {
+    "list": []
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "service",
+        "label": "Service",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "helmsman-prometheus"
+        },
+        "query": {
+          "query": "label_values(http_requests_total{job=\"helmsman-services\",namespace=\"helmsman\"}, service)",
+          "refId": "service-variable"
+        },
+        "definition": "label_values(http_requests_total{job=\"helmsman-services\",namespace=\"helmsman\"}, service)",
+        "regex": "/^(gateway|auth|users|orders|inventory|notifications)$/",
+        "refresh": 1,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": "gateway|auth|users|orders|inventory|notifications",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Business request rate \u00b7 5m",
+      "description": "Requests per second over a 5-minute rate window, summed across replicas. Operational routes excluded.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "helmsman-prometheus"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "fillOpacity": 7,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (service) (rate(http_requests_total{job=\"helmsman-services\",namespace=\"helmsman\",service=~\"$service\",route!~\"/healthz|/readyz|/metrics\"}[5m]))",
+          "legendFormat": "{{service}}",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "helmsman-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Business 5xx fraction \u00b7 5m",
+      "description": "5xx / all business responses over 5 minutes. Missing 5xx series are zero only where a business counter exists; idle is zero. Missing service data remains absent.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "helmsman-prometheus"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "fillOpacity": 7,
+            "showPoints": "never",
+            "spanNulls": false
+          },
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "((sum by (service) (rate(http_requests_total{job=\"helmsman-services\",namespace=\"helmsman\",service=~\"$service\",route!~\"/healthz|/readyz|/metrics\",status_class=\"5xx\"}[5m]))) or on (service) (0 * (sum by (service) (rate(http_requests_total{job=\"helmsman-services\",namespace=\"helmsman\",service=~\"$service\",route!~\"/healthz|/readyz|/metrics\"}[5m]))))) / clamp_min((sum by (service) (rate(http_requests_total{job=\"helmsman-services\",namespace=\"helmsman\",service=~\"$service\",route!~\"/healthz|/readyz|/metrics\"}[5m]))), 1e-9)",
+          "legendFormat": "{{service}}",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "helmsman-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Business p99 duration \u00b7 5m",
+      "description": "Histogram p99 in seconds over 5 minutes, aggregated across replicas before quantile. Idle existing histograms show zero; missing histograms remain absent. Bucket interpolation estimates p99.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "helmsman-prometheus"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "fillOpacity": 7,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "((histogram_quantile(0.99, sum by (le, service) (rate(http_request_duration_seconds_bucket{job=\"helmsman-services\",namespace=\"helmsman\",service=~\"$service\",route!~\"/healthz|/readyz|/metrics\"}[5m])))) and on (service) ((sum by (service) (rate(http_request_duration_seconds_count{job=\"helmsman-services\",namespace=\"helmsman\",service=~\"$service\",route!~\"/healthz|/readyz|/metrics\"}[5m]))) > 0)) or on (service) (0 * (sum by (service) (rate(http_request_duration_seconds_count{job=\"helmsman-services\",namespace=\"helmsman\",service=~\"$service\",route!~\"/healthz|/readyz|/metrics\"}[5m]))))",
+          "legendFormat": "{{service}}",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "helmsman-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Ready Pods \u00b7 namespace total \u00b7 current",
+      "description": "Current ready Pods across namespace helmsman, including rollout surge Pods. This namespace total is independent of the service selector; Deployment ready counts are shown separately.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "helmsman-prometheus"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "fillOpacity": 7,
+            "showPoints": "never",
+            "spanNulls": false
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(kube_pod_status_ready{job=\"kube-state-metrics\",namespace=\"helmsman\",condition=\"true\"})",
+          "legendFormat": "helmsman ready Pods (all services)",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "helmsman-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Deployment desired / ready \u00b7 current",
+      "description": "Current Kubernetes desired and ready replica counts. HPA controls desired replicas for enabled services.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "helmsman-prometheus"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 18
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "fillOpacity": 7,
+            "showPoints": "never",
+            "spanNulls": false
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kube_deployment_spec_replicas{job=\"kube-state-metrics\",namespace=\"helmsman\",deployment=~\"$service\"}",
+          "legendFormat": "{{deployment}} desired",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "helmsman-prometheus"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "kube_deployment_status_replicas_ready{job=\"kube-state-metrics\",namespace=\"helmsman\",deployment=~\"$service\"}",
+          "legendFormat": "{{deployment}} ready",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "helmsman-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "HPA current / desired / bounds \u00b7 current",
+      "description": "Current HPA controller status and configured minimum/maximum. Only enabled HPAs emit these series; desired alone does not prove ready scale-out.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "helmsman-prometheus"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 18
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "fillOpacity": 7,
+            "showPoints": "never",
+            "spanNulls": false
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kube_horizontalpodautoscaler_status_current_replicas{job=\"kube-state-metrics\",namespace=\"helmsman\",horizontalpodautoscaler=~\"$service\"}",
+          "legendFormat": "{{horizontalpodautoscaler}} current",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "helmsman-prometheus"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "kube_horizontalpodautoscaler_status_desired_replicas{job=\"kube-state-metrics\",namespace=\"helmsman\",horizontalpodautoscaler=~\"$service\"}",
+          "legendFormat": "{{horizontalpodautoscaler}} desired",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "helmsman-prometheus"
+          }
+        },
+        {
+          "refId": "C",
+          "expr": "kube_horizontalpodautoscaler_spec_min_replicas{job=\"kube-state-metrics\",namespace=\"helmsman\",horizontalpodautoscaler=~\"$service\"}",
+          "legendFormat": "{{horizontalpodautoscaler}} min",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "helmsman-prometheus"
+          }
+        },
+        {
+          "refId": "D",
+          "expr": "kube_horizontalpodautoscaler_spec_max_replicas{job=\"kube-state-metrics\",namespace=\"helmsman\",horizontalpodautoscaler=~\"$service\"}",
+          "legendFormat": "{{horizontalpodautoscaler}} max",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "helmsman-prometheus"
+          }
+        }
+      ]
+    }
+  ]
+}

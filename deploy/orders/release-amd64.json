@@ -1,0 +1,11 @@
+{
+  "configDigest": "sha256:c8f307bcf3ca528e4a0907ddda4af3ad7d18c903cb937739b22921c3cc4094e8",
+  "platform": "linux/amd64",
+  "publicationRunId": "45928327675",
+  "reference": "ghcr.io/amovingman/helmsman-orders@sha256:65aec46d575b543139261299161587e5160848491a6008c3a494d92a367d5c7e",
+  "schemaVersion": 1,
+  "service": "orders",
+  "sourceFingerprint": "d9bcaecbfc3a7b02011be6d7a1c812e835d23917877cf60df5e0f4d44dd598cb",
+  "sourceGitSha": "119a21b77d038be35b5a7bd3d2fd3b77ba3417f1",
+  "verificationManifestSha256": "27ce963c7f8a0bf0e54dfc381cafb93c36f7b50372e03699b7669d895eef6e1d"
+}

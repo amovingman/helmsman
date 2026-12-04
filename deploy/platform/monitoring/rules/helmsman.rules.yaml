@@ -1,0 +1,29 @@
+# Policy thresholds are initial operating goals, not measured SLO claims.
+# Sources: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+# https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile
+groups:
+  - name: helmsman.business
+    interval: 15s
+    rules:
+      - alert: HelmsmanGatewayHighErrors
+        expr: >-
+          (((sum by (service) (rate(http_requests_total{job="helmsman-services",namespace="helmsman",service="gateway",route!~"/healthz|/readyz|/metrics",status_class="5xx"}[5m]))) or on (service) (0 * (sum by (service) (rate(http_requests_total{job="helmsman-services",namespace="helmsman",service="gateway",route!~"/healthz|/readyz|/metrics"}[5m]))))) / clamp_min((sum by (service) (rate(http_requests_total{job="helmsman-services",namespace="helmsman",service="gateway",route!~"/healthz|/readyz|/metrics"}[5m]))), 1e-9)) > 0.01 and on (service) (sum by (service) (rate(http_requests_total{job="helmsman-services",namespace="helmsman",service="gateway",route!~"/healthz|/readyz|/metrics"}[5m]))) >= 1
+        for: 5m
+        labels:
+          severity: page
+          namespace: helmsman
+        annotations:
+          summary: "Gateway business 5xx fraction is elevated"
+          description: "Gateway business responses exceed 1% 5xx over a 5-minute window at at least 1 request/second, sustained for 5 minutes. Inspect routes and downstream errors; follow the runbook."
+          runbook_url: "https://github.com/amovingman/Helmsman/blob/main/docs/runbooks/high-errors.md"
+      - alert: HelmsmanGatewayHighLatency
+        expr: >-
+          (histogram_quantile(0.99, sum by (le, service) (rate(http_request_duration_seconds_bucket{job="helmsman-services",namespace="helmsman",service="gateway",route!~"/healthz|/readyz|/metrics"}[5m])))) > 0.25 and on (service) (sum by (service) (rate(http_requests_total{job="helmsman-services",namespace="helmsman",service="gateway",route!~"/healthz|/readyz|/metrics"}[5m]))) >= 1
+        for: 5m
+        labels:
+          severity: page
+          namespace: helmsman
+        annotations:
+          summary: "Gateway business p99 latency is elevated"
+          description: "Gateway business histogram p99 exceeds 0.25 seconds over a 5-minute window at at least 1 request/second, sustained for 5 minutes. Inspect traffic, replicas, and downstream latency; follow the runbook."
+          runbook_url: "https://github.com/amovingman/Helmsman/blob/main/docs/runbooks/high-latency.md"

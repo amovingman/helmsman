@@ -1,0 +1,123 @@
+name: Autoscaling gate
+
+"on":
+  push:
+    branches: [main, codex/autoscaling-gate]
+    paths:
+      - .github/workflows/autoscaling.yml
+      - scripts/capture-scaling.py
+      - tests/k6/scaling.js
+      - tests/hpa_*_test.py
+      - charts/helmsman-service/**
+      - deploy/argocd/**
+      - deploy/gateway/autoscaling.yaml
+      - deploy/orders/autoscaling.yaml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Keep every trial and its cleanup; never interrupt a measured scaling trial.
+concurrency:
+  group: autoscaling-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  quality:
+    if: >-
+      github.repository == 'amovingman/Helmsman' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/autoscaling-gate') &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check out complete history without persisting credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Set up pinned Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Install checksum-pinned tools before chart and workflow guards
+        run: python3 scripts/install-platform-tools.py
+      - name: Run the repository quality and autoscaling guard suite
+        run: make check
+
+  autoscaling:
+    needs: quality
+    if: >-
+      github.repository == 'amovingman/Helmsman' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/autoscaling-gate') &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      DOCKER_HOST: unix:///var/run/docker.sock
+      DOCKER_CONFIG: ${{ github.workspace }}/.tools/docker-config
+      KUBECONFIG: ${{ github.workspace }}/.cache/helmsman-kubeconfig
+    # This trial reads existing immutable packages and pushes only to its owned
+    # loopback Git fixture. No GitHub write or package-publication permission.
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Check out complete GitOps and scaling history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Set up pinned Go for the owned Git fixture
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Install checksum-pinned platform tools
+        run: |
+          python3 scripts/install-platform-tools.py
+          echo "$PWD/.tools/platform/bin" >> "$GITHUB_PATH"
+      - name: Observe HPA CPU metrics, scaling/recovery, and Git reconciliation
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USERNAME: ${{ github.actor }}
+        run: python3 scripts/capture-scaling.py --output .cache/autoscaling
+      - name: Stop the owned Git fixture before deleting its cluster
+        id: fixture-cleanup
+        if: always()
+        run: |
+          mkdir -p .cache/autoscaling
+          set +e
+          python3 scripts/gitops-fixture.py stop > .cache/autoscaling/cleanup-fixture.txt 2>&1
+          cleanup_status=$?
+          printf '{"exitCode":%s}\n' "$cleanup_status" > .cache/autoscaling/cleanup-fixture.json
+          exit "$cleanup_status"
+      - name: Delete the owned temporary cluster after fixture cleanup succeeds
+        id: cluster-cleanup
+        if: always() && steps.fixture-cleanup.outcome == 'success'
+        run: |
+          mkdir -p .cache/autoscaling
+          cleanup_status=0
+          cleanup_needed=false
+          set +e
+          if test -f .cache/helmsman-local/owner.json; then
+            cleanup_needed=true
+            bash scripts/local-cluster.sh down > .cache/autoscaling/cleanup-cluster.txt 2>&1
+            cleanup_status=$?
+          fi
+          printf '{"exitCode":%s,"needed":%s}\n' "$cleanup_status" "$cleanup_needed" > .cache/autoscaling/cleanup-cluster.json
+          exit "$cleanup_status"
+      - name: Preserve safe trial and cleanup evidence, including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: autoscaling-linux-amd64
+          # Owned clones, repository/registry credentials, and kubeconfig stay
+          # outside this explicitly allowlisted safe evidence directory.
+          path: .cache/autoscaling
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
